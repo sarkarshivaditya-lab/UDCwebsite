@@ -10,50 +10,62 @@ import {
   Mail, 
   Calendar,
   Heart,
-  Brain,
-  Eye,
   Activity,
+  Eye,
   Microscope,
-  Scan
+  Scan,
+  MessageCircle
 } from "lucide-react";
 
 export default function Index() {
   const services = [
     {
       icon: Heart,
-      title: "Cardiology Tests",
-      description: "ECG, Echo, Stress Tests, and comprehensive cardiac evaluations",
-      tests: ["ECG", "Echocardiogram", "Stress Test", "Holter Monitor"]
-    },
-    {
-      icon: Brain,
-      title: "Neurology Tests", 
-      description: "EEG, nerve conduction studies, and neurological assessments",
-      tests: ["EEG", "EMG", "NCV", "Sleep Study"]
+      title: "Computerized E.C.G.",
+      description: "Advanced electrocardiogram testing for heart health assessment",
+      tests: ["ECG", "Heart Monitoring", "Cardiac Assessment"]
     },
     {
       icon: Eye,
-      title: "Radiology & Imaging",
-      description: "X-Ray, CT Scan, MRI, Ultrasound with latest technology",
-      tests: ["X-Ray", "CT Scan", "MRI", "Ultrasound"]
-    },
-    {
-      icon: Microscope,
-      title: "Laboratory Tests",
-      description: "Complete blood work, pathology, and specialized lab diagnostics",
-      tests: ["Blood Tests", "Urine Analysis", "Biopsy", "Cultures"]
+      title: "Digital X-ray (Dr. System)",
+      description: "High-quality digital radiography with advanced Dr. System technology",
+      tests: ["Chest X-ray", "Bone X-ray", "Joint X-ray", "Spine X-ray"]
     },
     {
       icon: Activity,
-      title: "Preventive Screening",
-      description: "Health checkups, cancer screening, and wellness packages",
-      tests: ["Full Body Checkup", "Cancer Screening", "Diabetes Panel", "Lipid Profile"]
+      title: "Ambulatory B.P.",
+      description: "24-hour blood pressure monitoring for accurate diagnosis",
+      tests: ["24-hour BP Monitor", "Hypertension Screening", "BP Analysis"]
     },
     {
       icon: Scan,
-      title: "Specialized Tests",
-      description: "Advanced diagnostic procedures and specialized testing",
-      tests: ["Endoscopy", "Colonoscopy", "Mammography", "Bone Density"]
+      title: "Pulmonary Function Test",
+      description: "Comprehensive lung function assessment and respiratory health evaluation",
+      tests: ["Spirometry", "Lung Capacity", "Breathing Tests", "Respiratory Analysis"]
+    },
+    {
+      icon: Microscope,
+      title: "Computerized Path Lab",
+      description: "Fully automatic pathology laboratory with precise diagnostic capabilities",
+      tests: ["Blood Tests", "Urine Analysis", "Complete Blood Count", "Biochemistry"]
+    },
+    {
+      icon: Activity,
+      title: "Thyroid Function Test",
+      description: "Comprehensive thyroid hormone testing and endocrine evaluation",
+      tests: ["TSH", "T3", "T4", "Thyroid Profile"]
+    },
+    {
+      icon: Microscope,
+      title: "Pap-smear",
+      description: "Cervical cancer screening and women's health diagnostic services",
+      tests: ["Cervical Screening", "Cancer Detection", "Women's Health"]
+    },
+    {
+      icon: Scan,
+      title: "Histopathology & Biopsy",
+      description: "Tissue examination and biopsy analysis for accurate diagnosis",
+      tests: ["Tissue Analysis", "Biopsy Examination", "Cancer Screening", "Pathology Reports"]
     }
   ];
 
@@ -61,7 +73,7 @@ export default function Index() {
     {
       icon: Clock,
       title: "Quick Results",
-      description: "Get your test results within 24-48 hours with our efficient processing system"
+      description: "Get your test results promptly with our efficient processing system"
     },
     {
       icon: Shield,
@@ -71,7 +83,7 @@ export default function Index() {
     {
       icon: Stethoscope,
       title: "Expert Team",
-      description: "Board-certified radiologists and pathologists with years of experience"
+      description: "Qualified medical professionals dedicated to your health and care"
     }
   ];
 
@@ -181,23 +193,24 @@ export default function Index() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <Badge variant="secondary" className="mb-4">About Us</Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Leading Healthcare Diagnostics Since 2010</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Your New Healthcare Diagnostics Partner</h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Urban Diagnostics has been serving the community for over a decade, providing accurate and timely diagnostic services. 
-                Our state-of-the-art facility is equipped with the latest medical technology and staffed by experienced healthcare professionals.
+                Urban Diagnostics is your trusted partner for comprehensive medical testing and imaging services. 
+                Our state-of-the-art facility is equipped with the latest medical technology and staffed by experienced healthcare professionals 
+                committed to providing accurate and timely diagnostic services.
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-primary mb-2">50,000+</h3>
-                  <p className="text-muted-foreground">Tests Completed</p>
+                  <h3 className="text-2xl font-bold text-primary mb-2">Latest</h3>
+                  <p className="text-muted-foreground">Technology</p>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-primary mb-2">15+</h3>
-                  <p className="text-muted-foreground">Years Experience</p>
+                  <h3 className="text-2xl font-bold text-primary mb-2">Expert</h3>
+                  <p className="text-muted-foreground">Medical Team</p>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-primary mb-2">24/7</h3>
-                  <p className="text-muted-foreground">Emergency Services</p>
+                  <h3 className="text-2xl font-bold text-primary mb-2">Quick</h3>
+                  <p className="text-muted-foreground">Results</p>
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-primary mb-2">100%</h3>
@@ -211,22 +224,22 @@ export default function Index() {
                 <li className="flex items-start gap-3">
                   <Shield className="w-5 h-5 text-primary mt-1" />
                   <div>
-                    <h4 className="font-medium">NABL Accredited</h4>
-                    <p className="text-sm text-muted-foreground">Certified quality standards</p>
+                    <h4 className="font-medium">Quality Assured</h4>
+                    <p className="text-sm text-muted-foreground">Certified quality standards and protocols</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-primary mt-1" />
                   <div>
                     <h4 className="font-medium">Fast Turnaround</h4>
-                    <p className="text-sm text-muted-foreground">Quick and reliable results</p>
+                    <p className="text-sm text-muted-foreground">Quick and reliable test results</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Stethoscope className="w-5 h-5 text-primary mt-1" />
                   <div>
-                    <h4 className="font-medium">Expert Team</h4>
-                    <p className="text-sm text-muted-foreground">Experienced professionals</p>
+                    <h4 className="font-medium">Professional Care</h4>
+                    <p className="text-sm text-muted-foreground">Experienced and caring staff</p>
                   </div>
                 </li>
               </ul>
@@ -254,9 +267,10 @@ export default function Index() {
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground">
-                  123 Medical Center Drive<br />
-                  Urban City, UC 12345<br />
-                  Ground Floor, Medical Plaza
+                  P.M. Shopping Mall, Second Floor, S-1<br />
+                  Tank Road, Near Sitla Mandir<br />
+                  Sakchi, Jamshedpur-831001<br />
+                  Jharkhand
                 </p>
               </CardContent>
             </Card>
@@ -268,23 +282,23 @@ export default function Index() {
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground">
-                  Main: (555) 123-4567<br />
-                  Emergency: (555) 987-6543<br />
-                  Available 24/7
+                  📞 8797920580<br />
+                  📞 8825201229<br />
+                  Available for appointments
                 </p>
               </CardContent>
             </Card>
             
             <Card>
               <CardHeader className="text-center">
-                <Mail className="w-8 h-8 text-primary mx-auto mb-4" />
-                <CardTitle>Email Us</CardTitle>
+                <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
+                <CardTitle>WhatsApp</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground">
-                  info@urbandiagnostics.com<br />
-                  appointments@urbandiagnostics.com<br />
-                  We'll respond within 24 hours
+                  💬 919430140600<br />
+                  Send us a message<br />
+                  Quick responses available
                 </p>
               </CardContent>
             </Card>
@@ -311,38 +325,38 @@ export default function Index() {
                 <h3 className="text-lg font-semibold">Urban Diagnostics</h3>
               </div>
               <p className="text-muted-foreground text-sm">
-                Your trusted partner in healthcare diagnostics, providing accurate and timely medical testing services.
+                Your trusted partner in healthcare diagnostics, providing accurate and timely medical testing services in Jamshedpur.
               </p>
             </div>
             
             <div>
               <h4 className="font-semibold mb-4">Services</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Laboratory Tests</li>
-                <li>Radiology & Imaging</li>
-                <li>Cardiology Tests</li>
-                <li>Health Checkups</li>
+                <li>Digital X-ray</li>
+                <li>Computerized ECG</li>
+                <li>Path Lab Tests</li>
+                <li>Pulmonary Function</li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <h4 className="font-semibold mb-4">Contact</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#services" className="hover:text-primary transition-colors">Services</a></li>
-                <li><a href="#about" className="hover:text-primary transition-colors">About Us</a></li>
-                <li><a href="#contact" className="hover:text-primary transition-colors">Contact</a></li>
+                <li>📞 8797920580</li>
+                <li>📞 8825201229</li>
+                <li>💬 919430140600</li>
                 <li>Book Appointment</li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">Hours</h4>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>Monday - Friday: 7:00 AM - 9:00 PM</li>
-                <li>Saturday: 8:00 AM - 6:00 PM</li>
-                <li>Sunday: 9:00 AM - 5:00 PM</li>
-                <li>Emergency: 24/7</li>
-              </ul>
+              <h4 className="font-semibold mb-4">Location</h4>
+              <p className="text-sm text-muted-foreground">
+                P.M. Shopping Mall, Second Floor<br />
+                Tank Road, Near Sitla Mandir<br />
+                Sakchi, Jamshedpur-831001<br />
+                Jharkhand
+              </p>
             </div>
           </div>
           
