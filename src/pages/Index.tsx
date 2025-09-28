@@ -14,7 +14,8 @@ import {
   Eye,
   Microscope,
   Scan,
-  MessageCircle
+  MessageCircle,
+  Home
 } from "lucide-react";
 
 export default function Index() {
@@ -66,6 +67,12 @@ export default function Index() {
       title: "Histopathology & Biopsy",
       description: "Tissue examination and biopsy analysis for accurate diagnosis",
       tests: ["Tissue Analysis", "Biopsy Examination", "Cancer Screening", "Pathology Reports"]
+    },
+    {
+      icon: Home,
+      title: "Home Blood Collection",
+      description: "Convenient blood sample collection service at your home for your comfort",
+      tests: ["Home Sample Collection", "Doorstep Service", "Patient Comfort", "Safe Collection"]
     }
   ];
 
@@ -81,9 +88,9 @@ export default function Index() {
       description: "State-of-the-art equipment and certified technicians ensure precise results"
     },
     {
-      icon: Stethoscope,
-      title: "Expert Team",
-      description: "Qualified medical professionals dedicated to your health and care"
+      icon: Home,
+      title: "Home Collection",
+      description: "Convenient blood sample collection service at your doorstep for added comfort"
     }
   ];
 
@@ -116,7 +123,7 @@ export default function Index() {
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 text-balance">
             Urban Diagnostics provides comprehensive medical testing and imaging services with cutting-edge technology, 
-            experienced professionals, and a commitment to your health and wellbeing.
+            experienced professionals, and convenient home blood collection service for your comfort.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" className="text-lg px-8">
@@ -124,7 +131,8 @@ export default function Index() {
               Schedule Test
             </Button>
             <Button size="lg" variant="outline" className="text-lg px-8">
-              View Services
+              <Home className="w-5 h-5 mr-2" />
+              Home Collection
             </Button>
           </div>
         </div>
@@ -158,7 +166,7 @@ export default function Index() {
             <Badge variant="secondary" className="mb-4">Our Services</Badge>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Comprehensive Diagnostic Solutions</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              From routine checkups to specialized testing, we offer a complete range of diagnostic services
+              From routine checkups to specialized testing, we offer a complete range of diagnostic services including home collection
             </p>
           </div>
           
@@ -209,8 +217,8 @@ export default function Index() {
                   <p className="text-muted-foreground">Medical Team</p>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-primary mb-2">Quick</h3>
-                  <p className="text-muted-foreground">Results</p>
+                  <h3 className="text-2xl font-bold text-primary mb-2">Home</h3>
+                  <p className="text-muted-foreground">Collection Service</p>
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold text-primary mb-2">100%</h3>
@@ -229,10 +237,10 @@ export default function Index() {
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-primary mt-1" />
+                  <Home className="w-5 h-5 text-primary mt-1" />
                   <div>
-                    <h4 className="font-medium">Fast Turnaround</h4>
-                    <p className="text-sm text-muted-foreground">Quick and reliable test results</p>
+                    <h4 className="font-medium">Home Collection</h4>
+                    <p className="text-sm text-muted-foreground">Convenient sample collection at your doorstep</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
@@ -305,9 +313,13 @@ export default function Index() {
           </div>
           
           <div className="mt-12 text-center">
-            <Button size="lg" className="text-lg px-8">
+            <Button size="lg" className="text-lg px-8 mr-4">
               <Calendar className="w-5 h-5 mr-2" />
               Book Your Appointment Now
+            </Button>
+            <Button size="lg" variant="outline" className="text-lg px-8">
+              <Home className="w-5 h-5 mr-2" />
+              Request Home Collection
             </Button>
           </div>
         </div>
@@ -335,7 +347,7 @@ export default function Index() {
                 <li>Digital X-ray</li>
                 <li>Computerized ECG</li>
                 <li>Path Lab Tests</li>
-                <li>Pulmonary Function</li>
+                <li>Home Blood Collection</li>
               </ul>
             </div>
             
@@ -350,12 +362,15 @@ export default function Index() {
             </div>
             
             <div>
-              <h4 className="font-semibold mb-4">Location</h4>
+              <h4 className="font-semibold mb-4">Hours & Location</h4>
+              <p className="text-sm text-muted-foreground mb-3">
+                <strong>Open Daily:</strong><br />
+                8:00 AM - 9:00 PM
+              </p>
               <p className="text-sm text-muted-foreground">
                 P.M. Shopping Mall, Second Floor<br />
                 Tank Road, Near Sitla Mandir<br />
-                Sakchi, Jamshedpur-831001<br />
-                Jharkhand
+                Sakchi, Jamshedpur-831001
               </p>
             </div>
           </div>
