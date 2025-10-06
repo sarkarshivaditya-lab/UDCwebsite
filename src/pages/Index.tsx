@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,8 +18,17 @@ import {
   MessageCircle,
   Home
 } from "lucide-react";
+import BookingDialog from "./Index/_components/BookingDialog.tsx";
 
 export default function Index() {
+  const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
+  const [bookingType, setBookingType] = useState<"lab_visit" | "home_collection">("lab_visit");
+
+  const handleBookingClick = (type: "lab_visit" | "home_collection") => {
+    setBookingType(type);
+    setBookingDialogOpen(true);
+  };
+
   const services = [
     {
       icon: Heart,
@@ -96,6 +106,13 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Booking Dialog */}
+      <BookingDialog
+        open={bookingDialogOpen}
+        onOpenChange={setBookingDialogOpen}
+        bookingType={bookingType}
+      />
+
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
@@ -109,7 +126,7 @@ export default function Index() {
             <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
             <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
             <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
-            <Button>Book Appointment</Button>
+            <Button onClick={() => handleBookingClick("lab_visit")}>Book Appointment</Button>
           </nav>
         </div>
       </header>
@@ -126,11 +143,11 @@ export default function Index() {
             experienced professionals, and convenient home blood collection service for your comfort.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg px-8">
+            <Button size="lg" className="text-lg px-8" onClick={() => handleBookingClick("lab_visit")}>
               <Calendar className="w-5 h-5 mr-2" />
               Schedule Test
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8">
+            <Button size="lg" variant="outline" className="text-lg px-8" onClick={() => handleBookingClick("home_collection")}>
               <Home className="w-5 h-5 mr-2" />
               Home Collection
             </Button>
@@ -313,11 +330,11 @@ export default function Index() {
           </div>
           
           <div className="mt-12 text-center">
-            <Button size="lg" className="text-lg px-8 mr-4">
+            <Button size="lg" className="text-lg px-8 mr-4" onClick={() => handleBookingClick("lab_visit")}>
               <Calendar className="w-5 h-5 mr-2" />
               Book Your Appointment Now
             </Button>
-            <Button size="lg" variant="outline" className="text-lg px-8">
+            <Button size="lg" variant="outline" className="text-lg px-8" onClick={() => handleBookingClick("home_collection")}>
               <Home className="w-5 h-5 mr-2" />
               Request Home Collection
             </Button>
