@@ -116,10 +116,12 @@ export default function Index() {
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Stethoscope className="w-5 h-5 text-primary-foreground" />
-            </div>
+          <div className="flex items-center gap-3">
+            <img 
+              src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
+              alt="Urban Diagnostics" 
+              className="h-10 w-auto"
+            />
             <h1 className="text-xl font-bold">Urban Diagnostics</h1>
           </div>
           <nav className="hidden md:flex items-center gap-6">
@@ -317,12 +319,12 @@ export default function Index() {
             <Card>
               <CardHeader className="text-center">
                 <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
-                <CardTitle>WhatsApp</CardTitle>
+                <CardTitle>WhatsApp & Email</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p className="text-muted-foreground">
                   💬 919430140600<br />
-                  Send us a message<br />
+                  📧 urbandiagnostic7@gmail.com<br />
                   Quick responses available
                 </p>
               </CardContent>
@@ -347,10 +349,12 @@ export default function Index() {
         <div className="container mx-auto">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <Stethoscope className="w-5 h-5 text-primary-foreground" />
-                </div>
+              <div className="flex items-center gap-3 mb-4">
+                <img 
+                  src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
+                  alt="Urban Diagnostics" 
+                  className="h-8 w-auto"
+                />
                 <h3 className="text-lg font-semibold">Urban Diagnostics</h3>
               </div>
               <p className="text-muted-foreground text-sm">
@@ -374,15 +378,17 @@ export default function Index() {
                 <li>📞 8797920580</li>
                 <li>📞 8825201229</li>
                 <li>💬 919430140600</li>
-                <li>Book Appointment</li>
+                <li>📧 urbandiagnostic7@gmail.com</li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-semibold mb-4">Hours & Location</h4>
               <p className="text-sm text-muted-foreground mb-3">
-                <strong>Open Daily:</strong><br />
-                8:00 AM - 9:00 PM
+                <strong>Monday - Saturday:</strong><br />
+                8:00 AM - 8:00 PM<br />
+                <strong>Sunday:</strong><br />
+                8:00 AM - 12:00 PM
               </p>
               <p className="text-sm text-muted-foreground">
                 P.M. Shopping Mall, Second Floor<br />
