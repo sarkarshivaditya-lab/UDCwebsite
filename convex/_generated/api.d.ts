@@ -16,6 +16,7 @@ import type {
 import type * as auth from "../auth.js";
 import type * as bookings from "../bookings.js";
 import type * as collectors from "../collectors.js";
+import type * as doctors from "../doctors.js";
 import type * as seed from "../seed.js";
 import type * as users from "../users.js";
 
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   bookings: typeof bookings;
   collectors: typeof collectors;
+  doctors: typeof doctors;
   seed: typeof seed;
   users: typeof users;
 }>;

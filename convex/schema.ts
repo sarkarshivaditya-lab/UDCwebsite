@@ -44,6 +44,19 @@ export default defineSchema({
     phone: v.string(),
     email: v.optional(v.string()),
     isActive: v.boolean(),
-    expertise: v.array(v.string()), // Services they can handle
+    expertise: v.array(v.string()),
   }),
+
+  doctors: defineTable({
+    name: v.string(),
+    specialization: v.string(),
+    qualification: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    email: v.optional(v.string()),
+    chamberNumber: v.union(v.literal(1), v.literal(2), v.literal(3), v.literal(4)),
+    availableDays: v.array(v.string()),
+    startTime: v.string(),
+    endTime: v.string(),
+    isActive: v.boolean(),
+  }).index("by_chamber", ["chamberNumber"]),
 });

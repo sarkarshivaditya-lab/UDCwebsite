@@ -6,6 +6,7 @@ import { useUser } from "@/hooks/use-auth.ts";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
   CardContent,
@@ -50,9 +51,11 @@ import {
   XCircle,
   AlertCircle,
   Loader2,
+  Stethoscope,
 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
+import DoctorsManagement from "./AdminDashboard/_components/DoctorsManagement.tsx";
 
 type Booking = {
   _id: Id<"bookings">;
@@ -199,6 +202,20 @@ export default function AdminDashboard() {
           <SignInButton />
         </div>
 
+        {/* Tabs */}
+        <Tabs defaultValue="bookings" className="space-y-8">
+          <TabsList>
+            <TabsTrigger value="bookings">
+              <Calendar className="w-4 h-4 mr-2" />
+              Bookings
+            </TabsTrigger>
+            <TabsTrigger value="doctors">
+              <Stethoscope className="w-4 h-4 mr-2" />
+              Doctors
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="bookings" className="space-y-8">
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card>
@@ -368,6 +385,12 @@ export default function AdminDashboard() {
             )}
           </CardContent>
         </Card>
+        </TabsContent>
+
+          <TabsContent value="doctors" className="space-y-8">
+            <DoctorsManagement />
+          </TabsContent>
+        </Tabs>
       </div>
 
       {/* Booking Details Dialog */}

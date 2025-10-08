@@ -129,6 +129,7 @@ export default function Index() {
             <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
             <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
             <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
+            <a href="/doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</a>
             <Button onClick={() => handleBookingClick("lab_visit")}>Book Appointment</Button>
           </nav>
         </div>
