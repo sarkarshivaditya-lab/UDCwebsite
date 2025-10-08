@@ -66,20 +66,14 @@ export const checkAdminAccess = query({
   handler: async (ctx) => {
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) {
-      throw new ConvexError({
-        message: "User not logged in",
-        code: "UNAUTHENTICATED",
-      });
+      return null;
     }
 
     const email = identity.email ?? "";
     
     // Only allow access if email matches admin email
     if (email !== ADMIN_EMAIL) {
-      throw new ConvexError({
-        message: "Access denied. Only authorized admin can access this page.",
-        code: "FORBIDDEN",
-      });
+      return null;
     }
 
     const user = await ctx.db
@@ -88,10 +82,7 @@ export const checkAdminAccess = query({
       .first();
 
     if (!user || user.role !== "admin") {
-      throw new ConvexError({
-        message: "Access denied. Only authorized admin can access this page.",
-        code: "FORBIDDEN",
-      });
+      return null;
     }
 
     return user;

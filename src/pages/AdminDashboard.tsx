@@ -33,6 +33,7 @@ import {
   CheckCircle2,
   XCircle,
   AlertCircle,
+  ShieldAlert,
 } from "lucide-react";
 import {
   Dialog,
@@ -79,46 +80,12 @@ type Booking = {
 
 function AdminDashboardContent() {
   const { user } = useAuth();
-  const adminCheck = useQuery(api.auth.checkAdminAccess);
   const bookings = useQuery(api.bookings.getBookings);
   const updateBookingStatus = useMutation(api.bookings.updateBookingStatus);
   const deleteBooking = useMutation(api.bookings.deleteBooking);
 
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const [statusFilter, setStatusFilter] = useState<BookingStatus | "all">("all");
-
-  // Show loading while checking admin access
-  if (adminCheck === undefined) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <Skeleton className="h-8 w-64 mx-auto" />
-          <Skeleton className="h-4 w-48 mx-auto" />
-        </div>
-      </div>
-    );
-  }
-
-  // Admin access check failed - show error
-  if (!adminCheck) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="max-w-md w-full">
-          <CardHeader>
-            <CardTitle className="text-destructive">Access Denied</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-muted-foreground mb-4">
-              You do not have permission to access the admin dashboard. Only authorized administrators can access this page.
-            </p>
-            <Button variant="outline" onClick={() => window.location.href = "/"}>
-              Return to Home
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
 
   const handleViewBooking = (booking: Booking) => {
     setSelectedBooking(booking);
@@ -137,6 +104,7 @@ function AdminDashboardContent() {
     
     try {
       await deleteBooking({ bookingId });
+      setSelectedBooking(null);
     } catch (error) {
       console.error("Failed to delete booking", error);
     }
@@ -166,20 +134,37 @@ function AdminDashboardContent() {
     return <Badge variant={variant}>{label}</Badge>;
   };
 
-  const getStatusIcon = (status: BookingStatus) => {
-    switch (status) {
-      case "pending":
-        return <Clock className="w-4 h-4" />;
-      case "confirmed":
-        return <CheckCircle2 className="w-4 h-4" />;
-      case "in_progress":
-        return <AlertCircle className="w-4 h-4" />;
-      case "completed":
-        return <CheckCircle2 className="w-4 h-4" />;
-      case "cancelled":
-        return <XCircle className="w-4 h-4" />;
-    }
-  };
+  // Check if user email matches admin email
+  const isAdmin = user?.profile.email === "urbandiagnostics7@gmail.com";
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="max-w-md w-full">
+          <CardHeader>
+            <div className="flex items-center gap-2 text-destructive mb-2">
+              <ShieldAlert className="w-6 h-6" />
+              <CardTitle>Access Denied</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-muted-foreground">
+              You do not have permission to access the admin dashboard. Only authorized administrators can access this page.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Current user: <span className="font-medium">{user?.profile.email || "Not logged in"}</span>
+            </p>
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={() => window.location.href = "/"}>
+                Return to Home
+              </Button>
+              <SignInButton />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -190,6 +175,9 @@ function AdminDashboardContent() {
             <h1 className="text-3xl font-bold">Admin Dashboard</h1>
             <p className="text-muted-foreground">
               Manage bookings and appointments for Urban Diagnostics
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Logged in as: {user?.profile.email}
             </p>
           </div>
           <SignInButton />
@@ -533,5 +521,45 @@ function AdminDashboardContent() {
 }
 
 export default function AdminDashboard() {
-  return <AdminDashboardContent />;
+  return (
+    <>
+      <Unauthenticated>
+        <div className="min-h-screen bg-background flex items-center justify-center p-4">
+          <Card className="max-w-md w-full">
+            <CardHeader>
+              <CardTitle>Admin Login Required</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground">
+                Please sign in with your admin account to access the dashboard.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Only <span className="font-medium">urbandiagnostics7@gmail.com</span> has access to this admin panel.
+              </p>
+              <div className="flex gap-2">
+                <SignInButton />
+                <Button variant="outline" onClick={() => window.location.href = "/"}>
+                  Back to Home
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </Unauthenticated>
+      
+      <AuthLoading>
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="text-center space-y-4">
+            <Skeleton className="h-8 w-64 mx-auto" />
+            <Skeleton className="h-4 w-48 mx-auto" />
+            <p className="text-sm text-muted-foreground">Checking authentication...</p>
+          </div>
+        </div>
+      </AuthLoading>
+      
+      <Authenticated>
+        <AdminDashboardContent />
+      </Authenticated>
+    </>
+  );
 }
