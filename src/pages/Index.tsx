@@ -248,12 +248,12 @@ export default function Index() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <Badge variant="secondary" className="mb-6">Trusted Healthcare Partner</Badge>
+          <Badge variant="secondary" className="mb-6">Trusted Healthcare Partner in Jamshedpur</Badge>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-balance">
-            Advanced Diagnostic Services You Can Trust
+            Advanced Diagnostic Services in Jamshedpur You Can Trust
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8 text-balance">
-            Urban Diagnostics provides comprehensive medical testing and imaging services with cutting-edge technology, 
+            Urban Diagnostics in Jamshedpur provides comprehensive medical testing and imaging services with cutting-edge technology, 
             experienced professionals, and convenient home blood collection service for your comfort.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -295,7 +295,7 @@ export default function Index() {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">Our Services</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Comprehensive Diagnostic Solutions</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Comprehensive Diagnostic Solutions in Jamshedpur</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               From routine checkups to specialized testing, we offer a complete range of diagnostic services including home collection
             </p>
@@ -331,7 +331,7 @@ export default function Index() {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">Transparent Pricing</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Standard Test Rates</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Standard Test Rates in Jamshedpur</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Fixed, non-negotiable rates for all diagnostic tests. No hidden charges.
             </p>
@@ -802,11 +802,11 @@ export default function Index() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <Badge variant="secondary" className="mb-4">About Us</Badge>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Your New Healthcare Diagnostics Partner</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">Your Trusted Healthcare Diagnostics Partner in Jamshedpur</h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Urban Diagnostics is your trusted partner for comprehensive medical testing and imaging services. 
-                Our state-of-the-art facility is equipped with the latest medical technology and staffed by experienced healthcare professionals 
-                committed to providing accurate and timely diagnostic services.
+                Urban Diagnostics is your trusted partner for comprehensive medical testing and imaging services in Jamshedpur, Jharkhand. 
+                Our state-of-the-art facility at Sakchi is equipped with the latest medical technology and staffed by experienced healthcare professionals 
+                committed to providing accurate and timely diagnostic services to the Jamshedpur community.
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div>
@@ -862,9 +862,9 @@ export default function Index() {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">Contact Us</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Contact Urban Diagnostics Center, Jamshedpur</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Schedule your appointment or get in touch with our team for any inquiries
+              Schedule your appointment or get in touch with our team at our Sakchi, Jamshedpur location for any inquiries
             </p>
           </div>
           
@@ -940,7 +940,7 @@ export default function Index() {
                 <h3 className="text-lg font-semibold">Urban Diagnostics</h3>
               </div>
               <p className="text-muted-foreground text-sm">
-                Your trusted partner in healthcare diagnostics, providing accurate and timely medical testing services in Jamshedpur.
+                Your trusted partner in healthcare diagnostics, providing accurate and timely medical testing services in Jamshedpur, Jharkhand.
               </p>
             </div>
             
