@@ -1,19 +1,13 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
-import { api } from "@/convex/_generated/api";
-import type { Id } from "@/convex/_generated/dataModel.d.ts";
-import { useUser } from "@/hooks/use-auth.ts";
-import { SignInButton } from "@/components/ui/signin.tsx";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { api } from "@/convex/_generated/api.js";
+import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+import { useAuth } from "@/hooks/use-auth.ts";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
+import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { Badge } from "@/components/ui/badge.tsx";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import {
   Table,
   TableBody,
@@ -21,41 +15,46 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table.tsx";
+import {
+  LayoutDashboard,
+  Users,
+  Calendar,
+  FileText,
+  Home,
+  MapPin,
+  Phone,
+  Eye,
+  Trash2,
+  Clock,
+  Stethoscope,
+  ClipboardList,
+  Building2,
+  CheckCircle2,
+  XCircle,
+  AlertCircle,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog.tsx";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
-import {
-  Calendar,
-  Users,
-  FileText,
-  Eye,
-  Trash2,
-  Home,
-  Building2,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  Loader2,
-  Stethoscope,
-} from "lucide-react";
+} from "@/components/ui/select.tsx";
+import { SignInButton } from "@/components/ui/signin.tsx";
+import { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state.tsx";
 import { format } from "date-fns";
-import { toast } from "sonner";
 import DoctorsManagement from "./AdminDashboard/_components/DoctorsManagement.tsx";
+import type { Id } from "@/convex/_generated/dataModel.d.ts";
+
+type BookingStatus = "pending" | "confirmed" | "in_progress" | "completed" | "cancelled";
 
 type Booking = {
   _id: Id<"bookings">;
@@ -66,49 +65,55 @@ type Booking = {
   patientAge?: number;
   patientGender?: "male" | "female" | "other";
   address: string;
-  services: Array<string>;
+  services: string[];
   bookingType: "home_collection" | "lab_visit";
   preferredDate: string;
   preferredTime: string;
-  status: "pending" | "confirmed" | "in_progress" | "completed" | "cancelled";
+  status: BookingStatus;
   notes?: string;
   assignedCollector?: string;
   totalAmount?: number;
   paymentStatus?: "pending" | "paid" | "partial";
+  createdBy?: Id<"users">;
 };
 
-export default function AdminDashboard() {
-  const { isAuthenticated, isLoading: authLoading } = useUser();
-  const bookings = useQuery(api.bookings.getBookings, isAuthenticated ? {} : "skip");
-  const updateStatus = useMutation(api.bookings.updateBookingStatus);
+function AdminDashboardContent() {
+  const { user } = useAuth();
+  const adminCheck = useQuery(api.auth.checkAdminAccess);
+  const bookings = useQuery(api.bookings.getBookings);
+  const updateBookingStatus = useMutation(api.bookings.updateBookingStatus);
   const deleteBooking = useMutation(api.bookings.deleteBooking);
 
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [updatingStatus, setUpdatingStatus] = useState(false);
-  const [deletingId, setDeletingId] = useState<Id<"bookings"> | null>(null);
+  const [statusFilter, setStatusFilter] = useState<BookingStatus | "all">("all");
 
-  if (authLoading) {
+  // Show loading while checking admin access
+  if (adminCheck === undefined) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <div className="text-center space-y-4">
+          <Skeleton className="h-8 w-64 mx-auto" />
+          <Skeleton className="h-4 w-48 mx-auto" />
+        </div>
       </div>
     );
   }
 
-  if (!isAuthenticated) {
+  // Admin access check failed - show error
+  if (!adminCheck) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <CardTitle>Admin Dashboard</CardTitle>
-            <CardDescription>
-              Sign in to access the Urban Diagnostics admin panel
-            </CardDescription>
+        <Card className="max-w-md w-full">
+          <CardHeader>
+            <CardTitle className="text-destructive">Access Denied</CardTitle>
           </CardHeader>
-          <CardContent className="flex justify-center">
-            <SignInButton />
+          <CardContent>
+            <p className="text-muted-foreground mb-4">
+              You do not have permission to access the admin dashboard. Only authorized administrators can access this page.
+            </p>
+            <Button variant="outline" onClick={() => window.location.href = "/"}>
+              Return to Home
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -117,42 +122,30 @@ export default function AdminDashboard() {
 
   const handleViewBooking = (booking: Booking) => {
     setSelectedBooking(booking);
-    setDialogOpen(true);
   };
 
-  const handleStatusUpdate = async (bookingId: Id<"bookings">, newStatus: Booking["status"]) => {
-    setUpdatingStatus(true);
+  const handleStatusUpdate = async (bookingId: Id<"bookings">, newStatus: BookingStatus) => {
     try {
-      await updateStatus({ bookingId, status: newStatus });
-      toast.success("Booking status updated successfully");
-      if (selectedBooking && selectedBooking._id === bookingId) {
-        setSelectedBooking({ ...selectedBooking, status: newStatus });
-      }
+      await updateBookingStatus({ bookingId, status: newStatus });
     } catch (error) {
-      toast.error("Failed to update booking status");
-    } finally {
-      setUpdatingStatus(false);
+      console.error("Failed to update booking status", error);
     }
   };
 
   const handleDelete = async (bookingId: Id<"bookings">) => {
     if (!confirm("Are you sure you want to delete this booking?")) return;
     
-    setDeletingId(bookingId);
     try {
       await deleteBooking({ bookingId });
-      toast.success("Booking deleted successfully");
-      setDialogOpen(false);
     } catch (error) {
-      toast.error("Failed to delete booking");
-    } finally {
-      setDeletingId(null);
+      console.error("Failed to delete booking", error);
     }
   };
 
-  const filteredBookings = bookings?.filter(
-    (booking) => statusFilter === "all" || booking.status === statusFilter
-  );
+  const filteredBookings = bookings?.filter((booking) => {
+    if (statusFilter === "all") return true;
+    return booking.status === statusFilter;
+  }) ?? [];
 
   const stats = {
     total: bookings?.length || 0,
@@ -161,8 +154,8 @@ export default function AdminDashboard() {
     completed: bookings?.filter((b) => b.status === "completed").length || 0,
   };
 
-  const getStatusBadge = (status: Booking["status"]) => {
-    const variants: Record<Booking["status"], { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
+  const getStatusBadge = (status: BookingStatus) => {
+    const variants: Record<BookingStatus, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
       pending: { label: "Pending", variant: "secondary" },
       confirmed: { label: "Confirmed", variant: "default" },
       in_progress: { label: "In Progress", variant: "outline" },
@@ -173,7 +166,7 @@ export default function AdminDashboard() {
     return <Badge variant={variant}>{label}</Badge>;
   };
 
-  const getStatusIcon = (status: Booking["status"]) => {
+  const getStatusIcon = (status: BookingStatus) => {
     switch (status) {
       case "pending":
         return <Clock className="w-4 h-4" />;
@@ -267,7 +260,7 @@ export default function AdminDashboard() {
                 <CardTitle>All Bookings</CardTitle>
                 <CardDescription>View and manage patient bookings</CardDescription>
               </div>
-              <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <Select value={statusFilter} onValueChange={(value) => setStatusFilter(value as BookingStatus | "all")}>
                 <SelectTrigger className="w-40">
                   <SelectValue />
                 </SelectTrigger>
@@ -353,13 +346,8 @@ export default function AdminDashboard() {
                               variant="ghost"
                               size="icon"
                               onClick={() => handleDelete(booking._id)}
-                              disabled={deletingId === booking._id}
                             >
-                              {deletingId === booking._id ? (
-                                <Loader2 className="w-4 h-4 animate-spin" />
-                              ) : (
-                                <Trash2 className="w-4 h-4" />
-                              )}
+                              <Trash2 className="w-4 h-4" />
                             </Button>
                           </div>
                         </TableCell>
@@ -394,7 +382,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Booking Details Dialog */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+      <Dialog open={selectedBooking !== null} onOpenChange={() => setSelectedBooking(null)}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Booking Details</DialogTitle>
@@ -506,9 +494,8 @@ export default function AdminDashboard() {
                   <Select
                     value={selectedBooking.status}
                     onValueChange={(value) =>
-                      handleStatusUpdate(selectedBooking._id, value as Booking["status"])
+                      handleStatusUpdate(selectedBooking._id, value as BookingStatus)
                     }
-                    disabled={updatingStatus}
                   >
                     <SelectTrigger className="w-full">
                       <SelectValue />
@@ -529,16 +516,11 @@ export default function AdminDashboard() {
                 <Button
                   variant="destructive"
                   onClick={() => handleDelete(selectedBooking._id)}
-                  disabled={deletingId === selectedBooking._id}
                 >
-                  {deletingId === selectedBooking._id ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  ) : (
-                    <Trash2 className="w-4 h-4 mr-2" />
-                  )}
+                  <Trash2 className="w-4 h-4 mr-2" />
                   Delete Booking
                 </Button>
-                <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                <Button variant="outline" onClick={() => setSelectedBooking(null)}>
                   Close
                 </Button>
               </div>
@@ -548,4 +530,8 @@ export default function AdminDashboard() {
       </Dialog>
     </div>
   );
+}
+
+export default function AdminDashboard() {
+  return <AdminDashboardContent />;
 }

@@ -802,6 +802,15 @@ export default function Index() {
           
           <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} Urban Diagnostics. All rights reserved.</p>
+            <p className="mt-2">
+              Website made and managed by{" "}
+              <a 
+                href="mailto:sarkar.shivaditya@gmail.com" 
+                className="text-primary hover:underline font-medium"
+              >
+                Shivaditya Sarkar
+              </a>
+            </p>
           </div>
         </div>
       </footer>

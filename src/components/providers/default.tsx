@@ -7,18 +7,21 @@ import { Toaster } from "@/components/ui/sonner.tsx";
 import { TooltipProvider } from "@/components/ui/tooltip.tsx";
 import { AuthProvider } from "@/components/providers/auth.tsx";
 import { QueryClientProvider } from "@/components/providers/query-client.tsx";
+import { UserSyncProvider } from "@/components/providers/user-sync.tsx";
 
 export function DefaultProviders({ children }: { children: React.ReactNode }) {
   return (
     <AuthProvider>
       <ConvexProviderWithAuth client={convex} useAuth={useAuth}>
         <QueryClientProvider>
-          <TooltipProvider>
-            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-              <Toaster />
-              {children}
-            </ThemeProvider>
-          </TooltipProvider>
+          <UserSyncProvider>
+            <TooltipProvider>
+              <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+                <Toaster />
+                {children}
+              </ThemeProvider>
+            </TooltipProvider>
+          </UserSyncProvider>
         </QueryClientProvider>
       </ConvexProviderWithAuth>
     </AuthProvider>
