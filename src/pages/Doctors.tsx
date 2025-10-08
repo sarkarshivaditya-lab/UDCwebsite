@@ -26,13 +26,11 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 
 type Doctor = {
-  _id: Id<"doctors">;
+  _id: string;
   _creationTime: number;
   name: string;
   specialization: string;
   qualification?: string;
-  phone?: string;
-  email?: string;
   chamberNumber: 1 | 2 | 3 | 4;
   availableDays: string[];
   startTime: string;
@@ -207,20 +205,6 @@ export default function Doctors() {
                                   </div>
                                 </div>
                               </div>
-
-                              {doctor.phone && (
-                                <div className="flex items-center gap-2 text-muted-foreground">
-                                  <Phone className="w-4 h-4" />
-                                  <span>{doctor.phone}</span>
-                                </div>
-                              )}
-
-                              {doctor.email && (
-                                <div className="flex items-center gap-2 text-muted-foreground">
-                                  <Mail className="w-4 h-4" />
-                                  <span className="text-xs">{doctor.email}</span>
-                                </div>
-                              )}
                             </div>
                           </div>
                         ))}

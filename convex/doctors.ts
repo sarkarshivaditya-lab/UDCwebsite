@@ -11,7 +11,22 @@ export const getDoctors = query({
       .filter((q) => q.eq(q.field("isActive"), true))
       .collect();
     
-    return doctors.sort((a, b) => a.chamberNumber - b.chamberNumber);
+    // Return doctors sorted by chamber, but exclude sensitive contact information for public view
+    return doctors
+      .sort((a, b) => a.chamberNumber - b.chamberNumber)
+      .map(doctor => ({
+        _id: doctor._id,
+        _creationTime: doctor._creationTime,
+        name: doctor.name,
+        specialization: doctor.specialization,
+        qualification: doctor.qualification,
+        chamberNumber: doctor.chamberNumber,
+        availableDays: doctor.availableDays,
+        startTime: doctor.startTime,
+        endTime: doctor.endTime,
+        isActive: doctor.isActive,
+        // Exclude phone and email for public queries
+      }));
   },
 });
 

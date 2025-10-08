@@ -59,4 +59,13 @@ export default defineSchema({
     endTime: v.string(),
     isActive: v.boolean(),
   }).index("by_chamber", ["chamberNumber"]),
+
+  auditLogs: defineTable({
+    userId: v.id("users"),
+    userEmail: v.string(),
+    action: v.string(), // e.g., "delete_booking", "update_doctor", "create_doctor"
+    entityType: v.string(), // e.g., "booking", "doctor", "collector"
+    entityId: v.string(), // ID of the affected entity
+    details: v.optional(v.string()), // JSON string with additional details
+  }).index("by_user", ["userId"]).index("by_entity", ["entityType", "entityId"]),
 });
