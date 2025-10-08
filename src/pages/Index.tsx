@@ -404,6 +404,14 @@ export default function Index() {
                     <span className="font-semibold">₹110</span>
                   </div>
                   <div className="flex justify-between">
+                    <span>SGPT</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Alkaline Phosphate</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
                     <span>Bilirubin (Total)</span>
                     <span className="font-semibold">₹110</span>
                   </div>
@@ -574,6 +582,10 @@ export default function Index() {
                     <span>Mantoux Test</span>
                     <span className="font-semibold">₹250</span>
                   </div>
+                  <div className="flex justify-between">
+                    <span>VDRL</span>
+                    <span className="font-semibold">₹150</span>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -598,6 +610,33 @@ export default function Index() {
             </Card>
 
             {/* Other Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Other Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Sickling Test</span>
+                    <span className="font-semibold">₹800</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine Routine & Deposit</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine for BS/BP</span>
+                    <span className="font-semibold">₹120</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine Culture & Sensitivity</span>
+                    <span className="font-semibold">₹250</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Specialized Tests */}
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">Specialized Tests</CardTitle>
@@ -678,28 +717,59 @@ export default function Index() {
               </CardContent>
             </Card>
 
-            {/* Other Specialized Tests */}
+            {/* X-ray Tests */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg">Other Tests</CardTitle>
+                <CardTitle className="text-lg">X-ray Tests</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span>Sickling Test</span>
-                    <span className="font-semibold">₹800</span>
+                    <span>Chest X-ray</span>
+                    <span className="font-semibold">₹300</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Urine Routine & Deposit</span>
-                    <span className="font-semibold">₹110</span>
+                    <span>Spine</span>
+                    <span className="font-semibold">₹450</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Urine for BS/BP</span>
-                    <span className="font-semibold">₹120</span>
+                    <span>Both Legs and Knee</span>
+                    <span className="font-semibold">₹600</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Urine Culture & Sensitivity</span>
-                    <span className="font-semibold">₹250</span>
+                    <span>IVP</span>
+                    <span className="font-semibold">₹3,000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>HSG</span>
+                    <span className="font-semibold">₹2,500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Barium Swallow</span>
+                    <span className="font-semibold">₹2,500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Barium Meal</span>
+                    <span className="font-semibold">₹3,000</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Cardiac & Pulmonary Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Cardiac & Pulmonary Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>ECG</span>
+                    <span className="font-semibold">₹300</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>PFT</span>
+                    <span className="font-semibold">₹700</span>
                   </div>
                 </div>
               </CardContent>
