@@ -126,6 +126,7 @@ export default function Index() {
           </div>
           <nav className="hidden md:flex items-center gap-6">
             <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
+            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
             <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
             <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
             <Button onClick={() => handleBookingClick("lab_visit")}>Book Appointment</Button>
@@ -210,6 +211,406 @@ export default function Index() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section id="pricing" className="py-20 px-4">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <Badge variant="secondary" className="mb-4">Transparent Pricing</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Standard Test Rates</h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Fixed, non-negotiable rates for all diagnostic tests. No hidden charges.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Blood Sugar Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Blood Sugar Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Blood Sugar (Fasting)</span>
+                    <span className="font-semibold">₹60</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Blood Sugar (PP)</span>
+                    <span className="font-semibold">₹60</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Blood Sugar (R)</span>
+                    <span className="font-semibold">₹60</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>HbA1c</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Kidney Function Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Kidney Function Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Blood Urea</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Creatinine</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Uric Acid</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Blood Urea Nitrogen</span>
+                    <span className="font-semibold">₹150</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Renal Function Test (KFT)</span>
+                    <span className="font-semibold">₹330</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Liver Function Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Liver Function Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Liver Function Test</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>SGOT</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Bilirubin (Total)</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Bilirubin (Direct)</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Bilirubin (Indirect)</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Complete Blood Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Blood Count Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>CBC (Complete Blood Count)</span>
+                    <span className="font-semibold">₹350</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>CBP (Complete Blood Picture)</span>
+                    <span className="font-semibold">₹160</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>CBP + ESR</span>
+                    <span className="font-semibold">₹220</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>ESR</span>
+                    <span className="font-semibold">₹80</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Haemoglobin</span>
+                    <span className="font-semibold">₹90</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Hb Electrophoresis</span>
+                    <span className="font-semibold">₹1,200</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Thyroid Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Thyroid Function Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>TSH</span>
+                    <span className="font-semibold">₹250</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>T3, T4, TSH</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>FT3, FT4, TSH</span>
+                    <span className="font-semibold">₹800</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Lipid Profile */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Lipid & Cholesterol</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Lipid Profile</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Cholesterol</span>
+                    <span className="font-semibold">₹220</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>S. Triglycerides</span>
+                    <span className="font-semibold">₹220</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Vitamins & Minerals */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Vitamins & Minerals</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Vitamin D</span>
+                    <span className="font-semibold">₹1,400</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Vitamin B12</span>
+                    <span className="font-semibold">₹1,000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Folic Acid</span>
+                    <span className="font-semibold">₹800</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Calcium</span>
+                    <span className="font-semibold">₹220</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Iron</span>
+                    <span className="font-semibold">₹600</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Ferritin</span>
+                    <span className="font-semibold">₹700</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Phosphorus</span>
+                    <span className="font-semibold">₹300</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Infection Screening */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Infection Screening</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Dengue Card Test</span>
+                    <span className="font-semibold">₹900</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Malaria Parasite (Card)</span>
+                    <span className="font-semibold">₹280</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Malaria Slide</span>
+                    <span className="font-semibold">₹100</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>HIV 1 & 2</span>
+                    <span className="font-semibold">₹380</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>HCV</span>
+                    <span className="font-semibold">₹300</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>HBsAg</span>
+                    <span className="font-semibold">₹300</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Mantoux Test</span>
+                    <span className="font-semibold">₹250</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Enzyme Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Enzyme Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Serum Amylase</span>
+                    <span className="font-semibold">₹550</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Lipase</span>
+                    <span className="font-semibold">₹550</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Other Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Specialized Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Serum Electrolyte</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum Protein (Total)</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Albumin</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Globulin</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Serum IgE</span>
+                    <span className="font-semibold">₹700</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>RA Test</span>
+                    <span className="font-semibold">₹330</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>CRP</span>
+                    <span className="font-semibold">₹500</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Blood Group</span>
+                    <span className="font-semibold">₹100</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Coagulation Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Coagulation Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Prothrombin Time Test</span>
+                    <span className="font-semibold">₹330</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>BT & CT</span>
+                    <span className="font-semibold">₹80</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Hormone Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Hormone Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>PRL</span>
+                    <span className="font-semibold">₹450</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>S. PSA</span>
+                    <span className="font-semibold">₹600</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Other Specialized Tests */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Other Tests</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span>Sickling Test</span>
+                    <span className="font-semibold">₹800</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine Routine & Deposit</span>
+                    <span className="font-semibold">₹110</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine for BS/BP</span>
+                    <span className="font-semibold">₹120</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Urine Culture & Sensitivity</span>
+                    <span className="font-semibold">₹250</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-muted-foreground mb-6">
+              All prices are fixed and non-negotiable. Home collection service available for applicable tests.
+            </p>
+            <Button size="lg" className="text-lg px-8" onClick={() => handleBookingClick("lab_visit")}>
+              <Calendar className="w-5 h-5 mr-2" />
+              Book Your Test Now
+            </Button>
           </div>
         </div>
       </section>
