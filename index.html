@@ -38,8 +38,9 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "MedicalClinic",
+      "@type": ["MedicalClinic", "DiagnosticLab", "LocalBusiness"],
       "name": "Urban Diagnostics",
+      "alternateName": "Urban Diagnostics Center",
       "url": "https://urbdxjsr.com",
       "logo": "https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75",
       "image": "https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75",
@@ -47,11 +48,18 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "P.M. Shopping Mall, Second Floor, S-1, Tank Road, Near Sitla Mandir",
-        "addressLocality": "Sakchi, Jamshedpur",
+        "addressLocality": "Jamshedpur",
         "addressRegion": "Jharkhand",
         "postalCode": "831001",
         "addressCountry": "IN"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "22.8046",
+        "longitude": "86.2029"
+      },
+      "telephone": "+91-8797920580",
+      "email": "urbandiagnostic7@gmail.com",
       "contactPoint": [
         {
           "@type": "ContactPoint",
@@ -76,7 +84,6 @@
           "availableLanguage": ["English", "Hindi"]
         }
       ],
-      "email": "urbandiagnostic7@gmail.com",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -92,10 +99,15 @@
         }
       ],
       "priceRange": "₹60-₹3000",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "22.8046",
-        "longitude": "86.2029"
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, Card, UPI",
+      "areaServed": {
+        "@type": "City",
+        "name": "Jamshedpur",
+        "containedIn": {
+          "@type": "State",
+          "name": "Jharkhand"
+        }
       },
       "medicalSpecialty": [
         "Pathology",
@@ -132,7 +144,77 @@
           "@type": "MedicalTest",
           "name": "Pulmonary Function Test"
         }
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Diagnostic Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Blood Sugar Tests",
+              "description": "Fasting, PP, Random, HbA1c"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Complete Blood Count (CBC)",
+              "description": "Comprehensive blood analysis"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Thyroid Function Tests",
+              "description": "TSH, T3, T4, FT3, FT4"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Liver Function Test",
+              "description": "Comprehensive liver panel"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Kidney Function Test",
+              "description": "Renal health assessment"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Digital X-Ray",
+              "description": "Chest, Spine, Bone imaging"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "ECG",
+              "description": "Computerized electrocardiogram"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Home Sample Collection",
+              "description": "Convenient blood collection at home"
+            }
+          }
+        ]
+      }
     }
     </script>
 
