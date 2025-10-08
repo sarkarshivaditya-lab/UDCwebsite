@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://urbdxjsr.com/</loc>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://urbdxjsr.com/doctors</loc>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://urbdxjsr.com/bookings</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://urbdxjsr.com/collectors</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://urbdxjsr.com/auth</loc>
+    <priority>0.70</priority>
+  </url>
+</urlset>

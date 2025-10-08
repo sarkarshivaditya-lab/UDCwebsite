@@ -1,5 +1,6 @@
 import { ConvexProviderWithAuth } from "convex/react";
 import { ThemeProvider } from "next-themes";
+import { HelmetProvider } from "react-helmet-async";
 
 import { convex } from "@/lib/convex.ts";
 import { useAuth } from "@/hooks/use-auth.ts";
@@ -17,8 +18,10 @@ export function DefaultProviders({ children }: { children: React.ReactNode }) {
           <UserSyncProvider>
             <TooltipProvider>
               <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-                <Toaster />
-                {children}
+                <HelmetProvider>
+                  <Toaster />
+                  {children}
+                </HelmetProvider>
               </ThemeProvider>
             </TooltipProvider>
           </UserSyncProvider>

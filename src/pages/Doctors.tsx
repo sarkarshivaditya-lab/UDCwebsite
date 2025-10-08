@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
@@ -69,6 +70,16 @@ export default function Doctors() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Doctors & Chambers | Urban Diagnostics Jamshedpur</title>
+        <meta name="description" content="Find qualified doctors and specialists available in our 4 chambers at Urban Diagnostics Jamshedpur. View doctor schedules, specializations, and book appointments." />
+        <meta name="keywords" content="doctors Jamshedpur, medical specialists Jamshedpur, doctor consultation, Urban Diagnostics doctors, chamber booking Jamshedpur" />
+        <link rel="canonical" href="https://urbdxjsr.com/doctors" />
+        <meta property="og:title" content="Doctors & Chambers | Urban Diagnostics Jamshedpur" />
+        <meta property="og:description" content="View available doctors and their schedules at Urban Diagnostics Jamshedpur." />
+        <meta property="og:url" content="https://urbdxjsr.com/doctors" />
+      </Helmet>
+
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
