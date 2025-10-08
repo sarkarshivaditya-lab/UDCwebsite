@@ -125,13 +125,10 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Urban Diagnostics Jamshedpur | Medical Tests, X-Ray, ECG, Path Lab</title>
-        <meta name="description" content="Urban Diagnostics in Jamshedpur offers comprehensive medical testing including Digital X-Ray, ECG, Pathology Lab, Blood Tests, and Home Sample Collection. Book your appointment at P.M. Shopping Mall, Sakchi." />
-        <meta name="keywords" content="Urban Diagnostics Jamshedpur, medical testing Jamshedpur, X-Ray Jamshedpur, ECG Jamshedpur, pathology lab Jamshedpur, blood test Jamshedpur, home sample collection, Sakchi diagnostics" />
+        <title>Urban Diagnostics | Advanced Medical Testing & Doctor Consultations</title>
+        <meta name="description" content="Book your medical tests, schedule doctor consultations, and get home sample collection with Urban Diagnostics — trusted healthcare made simple." />
+        <meta name="keywords" content="urban diagnostics, online health tests, doctor consultations, pathology lab, home sample collection, medical checkup, diagnostics center" />
         <link rel="canonical" href="https://urbdxjsr.com/" />
-        <meta property="og:title" content="Urban Diagnostics Jamshedpur | Medical Testing & Diagnostics" />
-        <meta property="og:description" content="Book medical tests, X-Ray, ECG, and pathology services in Jamshedpur. Home sample collection available." />
-        <meta property="og:url" content="https://urbdxjsr.com/" />
       </Helmet>
 
       {/* Booking Dialog */}

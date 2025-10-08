@@ -71,13 +71,10 @@ export default function Doctors() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Doctors & Chambers | Urban Diagnostics Jamshedpur</title>
-        <meta name="description" content="Find qualified doctors and specialists available in our 4 chambers at Urban Diagnostics Jamshedpur. View doctor schedules, specializations, and book appointments." />
-        <meta name="keywords" content="doctors Jamshedpur, medical specialists Jamshedpur, doctor consultation, Urban Diagnostics doctors, chamber booking Jamshedpur" />
+        <title>Find Expert Doctors | Urban Diagnostics</title>
+        <meta name="description" content="Search and connect with qualified doctors across specializations. Book appointments instantly through Urban Diagnostics." />
+        <meta name="keywords" content="doctors near me, online doctor consultation, Urban Diagnostics doctors, specialist doctors, healthcare professionals, book doctor online" />
         <link rel="canonical" href="https://urbdxjsr.com/doctors" />
-        <meta property="og:title" content="Doctors & Chambers | Urban Diagnostics Jamshedpur" />
-        <meta property="og:description" content="View available doctors and their schedules at Urban Diagnostics Jamshedpur." />
-        <meta property="og:url" content="https://urbdxjsr.com/doctors" />
       </Helmet>
 
       {/* Header */}
