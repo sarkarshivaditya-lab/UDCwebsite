@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -37,17 +36,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@/components/ui/empty-state";
 import {
-  Stethoscope,
-  Plus,
-  Pencil,
-  Trash2,
   Building2,
-  Calendar,
+  Plus,
+  Edit,
+  Trash2,
   Clock,
-  Loader2,
+  Calendar,
+  Phone,
+  Mail,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -59,7 +58,7 @@ type Doctor = {
   phone?: string;
   email?: string;
   chamberNumber: 1 | 2 | 3 | 4;
-  availableDays: Array<string>;
+  availableDays: string[];
   startTime: string;
   endTime: string;
   isActive: boolean;
@@ -75,8 +74,7 @@ export default function DoctorsManagement() {
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [deletingId, setDeletingId] = useState<Id<"doctors"> | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -105,36 +103,47 @@ export default function DoctorsManagement() {
     setEditingDoctor(null);
   };
 
-  const handleAdd = () => {
-    resetForm();
+  const handleOpenDialog = (doctor?: Doctor) => {
+    if (doctor) {
+      setEditingDoctor(doctor);
+      setFormData({
+        name: doctor.name,
+        specialization: doctor.specialization,
+        qualification: doctor.qualification || "",
+        phone: doctor.phone || "",
+        email: doctor.email || "",
+        chamberNumber: String(doctor.chamberNumber) as "1" | "2" | "3" | "4",
+        availableDays: doctor.availableDays,
+        startTime: doctor.startTime,
+        endTime: doctor.endTime,
+      });
+    } else {
+      resetForm();
+    }
     setDialogOpen(true);
   };
 
-  const handleEdit = (doctor: Doctor) => {
-    setEditingDoctor(doctor);
-    setFormData({
-      name: doctor.name,
-      specialization: doctor.specialization,
-      qualification: doctor.qualification || "",
-      phone: doctor.phone || "",
-      email: doctor.email || "",
-      chamberNumber: doctor.chamberNumber.toString() as "1" | "2" | "3" | "4",
-      availableDays: doctor.availableDays,
-      startTime: doctor.startTime,
-      endTime: doctor.endTime,
-    });
-    setDialogOpen(true);
+  const handleCloseDialog = () => {
+    setDialogOpen(false);
+    setTimeout(resetForm, 200);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleDayToggle = (day: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      availableDays: prev.availableDays.includes(day)
+        ? prev.availableDays.filter((d) => d !== day)
+        : [...prev.availableDays, day],
+    }));
+  };
+
+  const handleSubmit = async () => {
     if (!formData.name || !formData.specialization || formData.availableDays.length === 0) {
       toast.error("Please fill in all required fields");
       return;
     }
 
-    setSubmitting(true);
+    setIsSubmitting(true);
     try {
       if (editingDoctor) {
         await updateDoctor({
@@ -144,7 +153,7 @@ export default function DoctorsManagement() {
           qualification: formData.qualification || undefined,
           phone: formData.phone || undefined,
           email: formData.email || undefined,
-          chamberNumber: parseInt(formData.chamberNumber) as 1 | 2 | 3 | 4,
+          chamberNumber: Number(formData.chamberNumber) as 1 | 2 | 3 | 4,
           availableDays: formData.availableDays,
           startTime: formData.startTime,
           endTime: formData.endTime,
@@ -157,287 +166,261 @@ export default function DoctorsManagement() {
           qualification: formData.qualification || undefined,
           phone: formData.phone || undefined,
           email: formData.email || undefined,
-          chamberNumber: parseInt(formData.chamberNumber) as 1 | 2 | 3 | 4,
+          chamberNumber: Number(formData.chamberNumber) as 1 | 2 | 3 | 4,
           availableDays: formData.availableDays,
           startTime: formData.startTime,
           endTime: formData.endTime,
         });
         toast.success("Doctor added successfully");
       }
-      setDialogOpen(false);
-      resetForm();
+      handleCloseDialog();
     } catch (error) {
-      toast.error(editingDoctor ? "Failed to update doctor" : "Failed to add doctor");
+      toast.error("Failed to save doctor");
     } finally {
-      setSubmitting(false);
+      setIsSubmitting(false);
     }
   };
 
-  const handleDelete = async (doctorId: Id<"doctors">) => {
+  const handleDelete = async (id: Id<"doctors">) => {
     if (!confirm("Are you sure you want to delete this doctor?")) return;
-    
-    setDeletingId(doctorId);
+
     try {
-      await deleteDoctor({ id: doctorId });
+      await deleteDoctor({ id });
       toast.success("Doctor deleted successfully");
     } catch (error) {
       toast.error("Failed to delete doctor");
-    } finally {
-      setDeletingId(null);
     }
   };
 
-  const handleDayToggle = (day: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      availableDays: prev.availableDays.includes(day)
-        ? prev.availableDays.filter((d) => d !== day)
-        : [...prev.availableDays, day],
-    }));
-  };
-
-  const stats = {
-    total: doctors?.length || 0,
-    chamber1: doctors?.filter((d) => d.chamberNumber === 1).length || 0,
-    chamber2: doctors?.filter((d) => d.chamberNumber === 2).length || 0,
-    chamber3: doctors?.filter((d) => d.chamberNumber === 3).length || 0,
-    chamber4: doctors?.filter((d) => d.chamberNumber === 4).length || 0,
+  const getChamberColor = (chamberNum: number) => {
+    const colors = {
+      1: "bg-blue-500/10 text-blue-700 border-blue-200 dark:text-blue-400",
+      2: "bg-green-500/10 text-green-700 border-green-200 dark:text-green-400",
+      3: "bg-purple-500/10 text-purple-700 border-purple-200 dark:text-purple-400",
+      4: "bg-orange-500/10 text-orange-700 border-orange-200 dark:text-orange-400",
+    };
+    return colors[chamberNum as keyof typeof colors];
   };
 
   return (
-    <div className="space-y-8">
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Total Doctors</CardTitle>
-            <Stethoscope className="w-4 h-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-          </CardContent>
-        </Card>
-        
-        {[1, 2, 3, 4].map((num) => (
-          <Card key={num}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Chamber {num}</CardTitle>
-              <Building2 className="w-4 h-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
-                {stats[`chamber${num}` as keyof typeof stats]}
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <h2 className="text-2xl font-bold">Doctors Management</h2>
+          <p className="text-muted-foreground">Manage doctors assigned to chambers</p>
+        </div>
+        <Button onClick={() => handleOpenDialog()}>
+          <Plus className="w-4 h-4 mr-2" />
+          Add Doctor
+        </Button>
+      </div>
+
+      {/* Chambers Overview */}
+      <div className="grid md:grid-cols-4 gap-4">
+        {[1, 2, 3, 4].map((chamberNum) => {
+          const chamberDoctors = doctors?.filter((d) => d.chamberNumber === chamberNum && d.isActive) || [];
+          return (
+            <Card key={chamberNum} className={getChamberColor(chamberNum)}>
+              <CardHeader className="pb-3">
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-5 h-5" />
+                  <CardTitle className="text-lg">Chamber {chamberNum}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-2xl font-bold">{chamberDoctors.length}</p>
+                <p className="text-xs opacity-80">
+                  {chamberDoctors.length === 1 ? "doctor" : "doctors"}
+                </p>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       {/* Doctors Table */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Doctors Directory</CardTitle>
-              <CardDescription>Manage doctors and their chamber assignments</CardDescription>
-            </div>
-            <Button onClick={handleAdd}>
-              <Plus className="w-4 h-4 mr-2" />
-              Add Doctor
-            </Button>
-          </div>
+          <CardTitle>All Doctors</CardTitle>
+          <CardDescription>View and manage all doctors in the system</CardDescription>
         </CardHeader>
         <CardContent>
-          {!doctors ? (
-            <div className="space-y-4">
-              {Array.from({ length: 5 }).map((_, i) => (
+          {doctors === undefined ? (
+            <div className="space-y-3">
+              {[1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-16 w-full" />
               ))}
             </div>
-          ) : doctors.length > 0 ? (
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Doctor</TableHead>
-                    <TableHead>Chamber</TableHead>
-                    <TableHead>Specialization</TableHead>
-                    <TableHead>Available Days</TableHead>
-                    <TableHead>Timings</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {doctors.map((doctor) => (
-                    <TableRow key={doctor._id}>
-                      <TableCell>
-                        <div>
-                          <div className="font-medium">{doctor.name}</div>
-                          {doctor.qualification && (
-                            <div className="text-sm text-muted-foreground">
-                              {doctor.qualification}
-                            </div>
-                          )}
-                          {doctor.phone && (
-                            <div className="text-xs text-muted-foreground">
-                              {doctor.phone}
-                            </div>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <Building2 className="w-4 h-4" />
-                          <span className="font-medium">Chamber {doctor.chamberNumber}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <span className="text-sm">{doctor.specialization}</span>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-1">
-                          {doctor.availableDays.map((day) => (
-                            <Badge key={day} variant="outline" className="text-xs">
-                              {day.substring(0, 3)}
-                            </Badge>
-                          ))}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="text-sm">
-                          {doctor.startTime} - {doctor.endTime}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant={doctor.isActive ? "default" : "secondary"}>
-                          {doctor.isActive ? "Active" : "Inactive"}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleEdit(doctor)}
-                          >
-                            <Pencil className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleDelete(doctor._id)}
-                            disabled={deletingId === doctor._id}
-                          >
-                            {deletingId === doctor._id ? (
-                              <Loader2 className="w-4 h-4 animate-spin" />
-                            ) : (
-                              <Trash2 className="w-4 h-4" />
-                            )}
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+          ) : doctors.length === 0 ? (
+            <div className="text-center py-12 text-muted-foreground">
+              <Building2 className="w-16 h-16 mx-auto mb-4 opacity-30" />
+              <p className="text-lg font-medium mb-2">No doctors added yet</p>
+              <p className="text-sm">Add your first doctor to get started</p>
             </div>
           ) : (
-            <EmptyState>
-              <EmptyStateContent>
-                <EmptyStateIcon>
-                  <Stethoscope />
-                </EmptyStateIcon>
-                <EmptyStateTitle>No doctors found</EmptyStateTitle>
-                <EmptyStateDescription>
-                  Add your first doctor to get started
-                </EmptyStateDescription>
-              </EmptyStateContent>
-            </EmptyState>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Doctor</TableHead>
+                  <TableHead>Chamber</TableHead>
+                  <TableHead>Schedule</TableHead>
+                  <TableHead>Contact</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {doctors.map((doctor) => (
+                  <TableRow key={doctor._id}>
+                    <TableCell>
+                      <div>
+                        <p className="font-medium">{doctor.name}</p>
+                        <p className="text-sm text-muted-foreground">{doctor.specialization}</p>
+                        {doctor.qualification && (
+                          <p className="text-xs text-muted-foreground">{doctor.qualification}</p>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge className={getChamberColor(doctor.chamberNumber)}>
+                        Chamber {doctor.chamberNumber}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-sm space-y-1">
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-3 h-3" />
+                          <span>{doctor.startTime} - {doctor.endTime}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-3 h-3" />
+                          <span className="text-xs text-muted-foreground">
+                            {doctor.availableDays.length} days
+                          </span>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-sm space-y-1">
+                        {doctor.phone && (
+                          <div className="flex items-center gap-2">
+                            <Phone className="w-3 h-3" />
+                            <span>{doctor.phone}</span>
+                          </div>
+                        )}
+                        {doctor.email && (
+                          <div className="flex items-center gap-2">
+                            <Mail className="w-3 h-3" />
+                            <span className="text-xs">{doctor.email}</span>
+                          </div>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      {doctor.isActive ? (
+                        <Badge variant="outline" className="bg-green-500/10 text-green-700 border-green-200">
+                          Active
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline" className="bg-gray-500/10 text-gray-700 border-gray-200">
+                          Inactive
+                        </Badge>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => handleOpenDialog(doctor)}
+                        >
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => handleDelete(doctor._id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           )}
         </CardContent>
       </Card>
 
-      {/* Add/Edit Dialog */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+      {/* Add/Edit Doctor Dialog */}
+      <Dialog open={dialogOpen} onOpenChange={handleCloseDialog}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editingDoctor ? "Edit Doctor" : "Add New Doctor"}</DialogTitle>
             <DialogDescription>
-              {editingDoctor ? "Update doctor information" : "Add a new doctor to your diagnostic center"}
+              {editingDoctor ? "Update doctor information" : "Add a new doctor to the system"}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Basic Info */}
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">
-                    Doctor Name <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Dr. John Doe"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="specialization">
-                    Specialization <span className="text-destructive">*</span>
-                  </Label>
-                  <Input
-                    id="specialization"
-                    value={formData.specialization}
-                    onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
-                    placeholder="Cardiologist"
-                    required
-                  />
-                </div>
-              </div>
-
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="qualification">Qualification</Label>
+                <Label htmlFor="name">Name *</Label>
                 <Input
-                  id="qualification"
-                  value={formData.qualification}
-                  onChange={(e) => setFormData({ ...formData, qualification: e.target.value })}
-                  placeholder="MBBS, MD"
+                  id="name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="Dr. John Doe"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone</Label>
-                  <Input
-                    id="phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="9876543210"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="doctor@example.com"
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="specialization">Specialization *</Label>
+                <Input
+                  id="specialization"
+                  value={formData.specialization}
+                  onChange={(e) => setFormData({ ...formData, specialization: e.target.value })}
+                  placeholder="Cardiologist"
+                />
               </div>
             </div>
 
-            {/* Chamber Assignment */}
             <div className="space-y-2">
-              <Label htmlFor="chamber">
-                Chamber Number <span className="text-destructive">*</span>
-              </Label>
+              <Label htmlFor="qualification">Qualification</Label>
+              <Input
+                id="qualification"
+                value={formData.qualification}
+                onChange={(e) => setFormData({ ...formData, qualification: e.target.value })}
+                placeholder="MBBS, MD"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone</Label>
+                <Input
+                  id="phone"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="1234567890"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="doctor@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="chamber">Chamber Number *</Label>
               <Select
                 value={formData.chamberNumber}
                 onValueChange={(value) => setFormData({ ...formData, chamberNumber: value as "1" | "2" | "3" | "4" })}
@@ -454,11 +437,30 @@ export default function DoctorsManagement() {
               </Select>
             </div>
 
-            {/* Available Days */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="startTime">Start Time</Label>
+                <Input
+                  id="startTime"
+                  type="time"
+                  value={formData.startTime}
+                  onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="endTime">End Time</Label>
+                <Input
+                  id="endTime"
+                  type="time"
+                  value={formData.endTime}
+                  onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
+                />
+              </div>
+            </div>
+
             <div className="space-y-2">
-              <Label>
-                Available Days <span className="text-destructive">*</span>
-              </Label>
+              <Label>Available Days *</Label>
               <div className="grid grid-cols-2 gap-3">
                 {DAYS.map((day) => (
                   <div key={day} className="flex items-center space-x-2">
@@ -467,59 +469,23 @@ export default function DoctorsManagement() {
                       checked={formData.availableDays.includes(day)}
                       onCheckedChange={() => handleDayToggle(day)}
                     />
-                    <Label htmlFor={day} className="font-normal cursor-pointer">
+                    <label htmlFor={day} className="text-sm cursor-pointer">
                       {day}
-                    </Label>
+                    </label>
                   </div>
                 ))}
               </div>
             </div>
+          </div>
 
-            {/* Timings */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="startTime">
-                  Start Time <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="startTime"
-                  type="time"
-                  value={formData.startTime}
-                  onChange={(e) => setFormData({ ...formData, startTime: e.target.value })}
-                  required
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="endTime">
-                  End Time <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="endTime"
-                  type="time"
-                  value={formData.endTime}
-                  onChange={(e) => setFormData({ ...formData, endTime: e.target.value })}
-                  required
-                />
-              </div>
-            </div>
-
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" disabled={submitting}>
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    {editingDoctor ? "Updating..." : "Adding..."}
-                  </>
-                ) : (
-                  <>{editingDoctor ? "Update Doctor" : "Add Doctor"}</>
-                )}
-              </Button>
-            </DialogFooter>
-          </form>
+          <DialogFooter>
+            <Button variant="outline" onClick={handleCloseDialog} disabled={isSubmitting}>
+              Cancel
+            </Button>
+            <Button onClick={handleSubmit} disabled={isSubmitting}>
+              {isSubmitting ? "Saving..." : editingDoctor ? "Update Doctor" : "Add Doctor"}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
