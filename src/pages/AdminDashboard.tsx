@@ -135,7 +135,7 @@ function AdminDashboardContent() {
   };
 
   // Check if user email matches admin email
-  const isAdmin = user?.profile.email === "urbandiagnostics7@gmail.com";
+  const isAdmin = user?.profile.email === "urbandiagnostic7@gmail.com";
 
   if (!isAdmin) {
     return (
@@ -534,7 +534,7 @@ export default function AdminDashboard() {
                 Please sign in with your admin account to access the dashboard.
               </p>
               <p className="text-sm text-muted-foreground">
-                Only <span className="font-medium">urbandiagnostics7@gmail.com</span> has access to this admin panel.
+                Only <span className="font-medium">urbandiagnostic7@gmail.com</span> has access to this admin panel.
               </p>
               <div className="flex gap-2">
                 <SignInButton />

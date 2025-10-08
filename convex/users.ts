@@ -1,8 +1,9 @@
 import { v } from "convex/values";
-import { mutation, query } from "./_generated/server";
+import { mutation } from "./_generated/server";
 import { ConvexError } from "convex/values";
 
-const ADMIN_EMAIL = "urbandiagnostics7@gmail.com";
+// Only this email has admin access
+const ADMIN_EMAIL = "urbandiagnostic7@gmail.com";
 
 export const updateCurrentUser = mutation({
   args: {},
@@ -18,6 +19,7 @@ export const updateCurrentUser = mutation({
     const email = identity.email ?? "";
     const name = identity.name ?? "";
 
+    // Check if user exists
     const existingUser = await ctx.db
       .query("users")
       .withIndex("by_email", (q) => q.eq("email", email))
@@ -30,6 +32,7 @@ export const updateCurrentUser = mutation({
     // Only allow admin email to have admin role
     const role = email === ADMIN_EMAIL ? "admin" : "patient";
 
+    // Create new user
     const userId = await ctx.db.insert("users", {
       email,
       name,
