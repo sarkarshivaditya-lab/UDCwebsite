@@ -1,29 +1,62 @@
+import { useState } from "react";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
+import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { 
   Stethoscope, 
   Clock, 
-  Calendar as CalendarIcon,
-  Phone,
-  Mail,
-  Building2,
-  ArrowLeft
+  Phone, 
+  Mail, 
+  Calendar,
+  MapPin,
+  ArrowLeft,
+  Menu,
+  Building2
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 
+type Doctor = {
+  _id: Id<"doctors">;
+  _creationTime: number;
+  name: string;
+  specialization: string;
+  qualification?: string;
+  phone?: string;
+  email?: string;
+  chamberNumber: 1 | 2 | 3 | 4;
+  availableDays: string[];
+  startTime: string;
+  endTime: string;
+  isActive: boolean;
+};
+
 export default function Doctors() {
-  const doctors = useQuery(api.doctors.getDoctors);
+  const doctors = useQuery(api.doctors.getDoctors) as Doctor[] | undefined;
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (href: string) => {
+    setMobileMenuOpen(false);
+    if (href === "/") {
+      window.location.href = "/";
+    }
+  };
 
   // Group doctors by chamber
-  const chamberGroups = {
-    1: doctors?.filter(d => d.chamberNumber === 1) ?? [],
-    2: doctors?.filter(d => d.chamberNumber === 2) ?? [],
-    3: doctors?.filter(d => d.chamberNumber === 3) ?? [],
-    4: doctors?.filter(d => d.chamberNumber === 4) ?? [],
+  const doctorsByChamber = {
+    1: doctors?.filter((d: Doctor) => d.chamberNumber === 1 && d.isActive) || [],
+    2: doctors?.filter((d: Doctor) => d.chamberNumber === 2 && d.isActive) || [],
+    3: doctors?.filter((d: Doctor) => d.chamberNumber === 3 && d.isActive) || [],
+    4: doctors?.filter((d: Doctor) => d.chamberNumber === 4 && d.isActive) || [],
   };
 
   const getChamberColor = (chamberNum: number) => {
@@ -41,20 +74,54 @@ export default function Doctors() {
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <img 
               src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
               alt="Urban Diagnostics" 
               className="h-10 w-auto"
             />
-            <h1 className="text-xl font-bold">Urban Diagnostics</h1>
-          </Link>
-          <Link to="/">
-            <Button variant="outline" size="sm">
+            <h1 className="text-xl font-bold">Doctors & Chambers</h1>
+          </div>
+          
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-4">
+            <Button variant="outline" onClick={() => window.location.href = "/"}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
-          </Link>
+          </div>
+
+          {/* Mobile Navigation */}
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetHeader>
+                <SheetTitle className="flex items-center gap-2">
+                  <img 
+                    src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
+                    alt="Urban Diagnostics" 
+                    className="h-8 w-auto"
+                  />
+                  Menu
+                </SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-col gap-4 mt-8">
+                <Button
+                  className="justify-start text-lg h-12"
+                  onClick={() => {
+                    window.location.href = "/";
+                  }}
+                >
+                  <ArrowLeft className="w-5 h-5 mr-2" />
+                  Back to Home
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
@@ -100,8 +167,8 @@ export default function Doctors() {
                       <div>
                         <CardTitle className="text-2xl">Chamber {chamberNum}</CardTitle>
                         <p className="text-sm text-muted-foreground">
-                          {chamberGroups[chamberNum as 1 | 2 | 3 | 4].length > 0 
-                            ? `${chamberGroups[chamberNum as 1 | 2 | 3 | 4].length} doctor(s) available`
+                          {doctorsByChamber[chamberNum as 1 | 2 | 3 | 4].length > 0 
+                            ? `${doctorsByChamber[chamberNum as 1 | 2 | 3 | 4].length} doctor(s) available`
                             : "Currently no doctors assigned"}
                         </p>
                       </div>
@@ -109,9 +176,9 @@ export default function Doctors() {
                   </CardHeader>
                   
                   <CardContent className="pt-6">
-                    {chamberGroups[chamberNum as 1 | 2 | 3 | 4].length > 0 ? (
+                    {doctorsByChamber[chamberNum as 1 | 2 | 3 | 4].length > 0 ? (
                       <div className="space-y-6">
-                        {chamberGroups[chamberNum as 1 | 2 | 3 | 4].map((doctor) => (
+                        {doctorsByChamber[chamberNum as 1 | 2 | 3 | 4].map((doctor) => (
                           <div key={doctor._id} className="border rounded-lg p-4 space-y-3">
                             <div>
                               <h3 className="font-semibold text-lg">{doctor.name}</h3>
@@ -127,14 +194,17 @@ export default function Doctors() {
                                 <span>{doctor.startTime} - {doctor.endTime}</span>
                               </div>
                               
-                              <div className="flex items-center gap-2 text-muted-foreground">
-                                <CalendarIcon className="w-4 h-4" />
-                                <div className="flex flex-wrap gap-1">
-                                  {doctor.availableDays.map((day) => (
-                                    <Badge key={day} variant="outline" className="text-xs">
-                                      {day}
-                                    </Badge>
-                                  ))}
+                              <div className="flex items-start gap-2">
+                                <Calendar className="w-4 h-4 text-muted-foreground mt-0.5" />
+                                <div className="text-sm">
+                                  <p className="text-muted-foreground">Available:</p>
+                                  <div className="flex flex-wrap gap-1 mt-1">
+                                    {doctor.availableDays.map((day: string) => (
+                                      <Badge key={day} variant="outline" className="text-xs">
+                                        {day}
+                                      </Badge>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
 
@@ -177,11 +247,10 @@ export default function Doctors() {
             Contact us to schedule a consultation with any of our available doctors
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/">
-              <Button size="lg">Book Appointment</Button>
-            </Link>
-            <Button size="lg" variant="outline" asChild>
-              <a href="tel:8797920580">Call Us</a>
+            <Button size="lg" onClick={() => window.location.href = "/"}>Book Appointment</Button>
+            <Button size="lg" variant="outline" onClick={() => window.location.href = "/"}>
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Back to Home
             </Button>
           </div>
         </div>

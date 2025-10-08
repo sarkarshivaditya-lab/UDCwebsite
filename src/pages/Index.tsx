@@ -2,6 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { 
   Stethoscope, 
   Clock, 
@@ -16,17 +23,27 @@ import {
   Microscope,
   Scan,
   MessageCircle,
-  Home
+  Home,
+  Menu
 } from "lucide-react";
 import BookingDialog from "./Index/_components/BookingDialog.tsx";
 
 export default function Index() {
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
   const [bookingType, setBookingType] = useState<"lab_visit" | "home_collection">("lab_visit");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleBookingClick = (type: "lab_visit" | "home_collection") => {
     setBookingType(type);
     setBookingDialogOpen(true);
+  };
+
+  const handleNavClick = (href: string) => {
+    setMobileMenuOpen(false);
+    if (href.startsWith('#')) {
+      const element = document.querySelector(href);
+      element?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const services = [
@@ -124,6 +141,8 @@ export default function Index() {
             />
             <h1 className="text-xl font-bold">Urban Diagnostics</h1>
           </div>
+          
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
             <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
             <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
@@ -132,6 +151,89 @@ export default function Index() {
             <a href="/doctors" className="text-sm font-medium hover:text-primary transition-colors">Doctors</a>
             <Button onClick={() => handleBookingClick("lab_visit")}>Book Appointment</Button>
           </nav>
+
+          {/* Mobile Navigation */}
+          <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <SheetTrigger asChild className="md:hidden">
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetHeader>
+                <SheetTitle className="flex items-center gap-2">
+                  <img 
+                    src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
+                    alt="Urban Diagnostics" 
+                    className="h-8 w-auto"
+                  />
+                  Menu
+                </SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-col gap-4 mt-8">
+                <Button
+                  variant="ghost"
+                  className="justify-start text-lg h-12"
+                  onClick={() => handleNavClick("#services")}
+                >
+                  Services
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="justify-start text-lg h-12"
+                  onClick={() => handleNavClick("#pricing")}
+                >
+                  Pricing
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="justify-start text-lg h-12"
+                  onClick={() => handleNavClick("#about")}
+                >
+                  About
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="justify-start text-lg h-12"
+                  onClick={() => handleNavClick("#contact")}
+                >
+                  Contact
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="justify-start text-lg h-12"
+                  onClick={() => {
+                    window.location.href = "/doctors";
+                  }}
+                >
+                  Doctors
+                </Button>
+                <div className="border-t pt-4 mt-2">
+                  <Button 
+                    className="w-full h-12 text-lg" 
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleBookingClick("lab_visit");
+                    }}
+                  >
+                    <Calendar className="w-5 h-5 mr-2" />
+                    Book Appointment
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="w-full h-12 text-lg mt-3" 
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleBookingClick("home_collection");
+                    }}
+                  >
+                    <Home className="w-5 h-5 mr-2" />
+                    Home Collection
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
