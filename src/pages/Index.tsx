@@ -11,13 +11,22 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// Only keep icons used ABOVE THE FOLD (header, hero, navigation, about, contact, footer)
-import { Calendar, Home, Menu, MapPin, Phone, MessageCircle, Stethoscope, Shield } from "lucide-react";
+// Only keep icons used ABOVE THE FOLD (header, hero, navigation)
+import {
+  Calendar,
+  Home,
+  Menu,
+  Clock,
+  Shield,
+  MapPin,
+  Phone,
+  MessageCircle,
+  Stethoscope,
+} from "lucide-react";
 
-// Defer heavier components and icon-heavy sections
+// Defer heavier components
 const BookingDialog = lazy(() => import("./Index/_components/BookingDialog.tsx"));
 const ServicesSection = lazy(() => import("./Index/_components/ServicesSection.lazy.tsx"));
-const FeaturesSection = lazy(() => import("./Index/_components/FeaturesSection.lazy.tsx"));
 
 export default function Index() {
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
@@ -37,7 +46,23 @@ export default function Index() {
     }
   };
 
-
+  const features = [
+    {
+      icon: Clock,
+      title: "Quick Results",
+      description: "Get your test results promptly with our efficient processing system"
+    },
+    {
+      icon: Shield,
+      title: "Accurate & Reliable",
+      description: "State-of-the-art equipment and certified technicians ensure precise results"
+    },
+    {
+      icon: Home,
+      title: "Home Collection",
+      description: "Convenient blood sample collection service at your doorstep for added comfort"
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -192,10 +217,26 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Features - Lazy loaded */}
-      <Suspense fallback={null}>
-        <FeaturesSection />
-      </Suspense>
+      {/* Features */}
+      <section className="py-16 px-4 bg-muted/50">
+        <div className="container mx-auto">
+          <div className="grid md:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <Card key={index} className="text-center">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <feature.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <CardTitle className="text-xl">{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Services - Lazy loaded */}
       <Suspense fallback={null}>
