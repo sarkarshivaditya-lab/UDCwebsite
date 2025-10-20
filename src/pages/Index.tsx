@@ -16,17 +16,17 @@ import {
   Calendar,
   Home,
   Menu,
-  Clock,
-  Shield,
   MapPin,
   Phone,
   MessageCircle,
   Stethoscope,
+  Shield,
 } from "lucide-react";
 
 // Defer heavier components
 const BookingDialog = lazy(() => import("./Index/_components/BookingDialog.tsx"));
 const ServicesSection = lazy(() => import("./Index/_components/ServicesSection.lazy.tsx"));
+const FeaturesSection = lazy(() => import("./Index/_components/FeaturesSection.lazy.tsx"));
 
 export default function Index() {
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
@@ -45,24 +45,6 @@ export default function Index() {
       element?.scrollIntoView({ behavior: 'smooth' });
     }
   };
-
-  const features = [
-    {
-      icon: Clock,
-      title: "Quick Results",
-      description: "Get your test results promptly with our efficient processing system"
-    },
-    {
-      icon: Shield,
-      title: "Accurate & Reliable",
-      description: "State-of-the-art equipment and certified technicians ensure precise results"
-    },
-    {
-      icon: Home,
-      title: "Home Collection",
-      description: "Convenient blood sample collection service at your doorstep for added comfort"
-    }
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -91,6 +73,9 @@ export default function Index() {
             <img 
               src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
               alt="Urban Diagnostics" 
+              width={200}
+              height={60}
+              decoding="async"
               className="h-10 w-auto"
             />
             <h1 className="text-xl font-bold">Urban Diagnostics</h1>
@@ -119,9 +104,11 @@ export default function Index() {
                   <img 
                     src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
                     alt="Urban Diagnostics" 
-                    className="h-8 w-auto"
-                    loading="lazy"
+                    width={160}
+                    height={48}
                     decoding="async"
+                    loading="lazy"
+                    className="h-8 w-auto"
                   />
                   Menu
                 </SheetTitle>
@@ -217,26 +204,10 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-16 px-4 bg-muted/50">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <Card key={index} className="text-center">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Features - Lazy loaded */}
+      <Suspense fallback={null}>
+        <FeaturesSection />
+      </Suspense>
 
       {/* Services - Lazy loaded */}
       <Suspense fallback={null}>
@@ -244,7 +215,7 @@ export default function Index() {
       </Suspense>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-20 px-4">
+      <section id="pricing" className="py-20 px-4" style={{ contentVisibility: "auto", containIntrinsicSize: "1px 2000px" }}>
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">Transparent Pricing</Badge>
@@ -714,7 +685,7 @@ export default function Index() {
       </section>
 
       {/* About */}
-      <section id="about" className="py-20 px-4 bg-muted/50">
+      <section id="about" className="py-20 px-4 bg-muted/50" style={{ contentVisibility: "auto", containIntrinsicSize: "1px 1000px" }}>
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -775,7 +746,7 @@ export default function Index() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-20 px-4">
+      <section id="contact" className="py-20 px-4" style={{ contentVisibility: "auto", containIntrinsicSize: "1px 800px" }}>
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">Contact Us</Badge>
@@ -844,7 +815,7 @@ export default function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-muted/50 py-12 px-4">
+      <footer className="bg-muted/50 py-12 px-4" style={{ contentVisibility: "auto", containIntrinsicSize: "1px 600px" }}>
         <div className="container mx-auto">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
@@ -852,6 +823,8 @@ export default function Index() {
                 <img 
                   src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
                   alt="Urban Diagnostics" 
+                  width={160}
+                  height={48}
                   className="h-8 w-auto"
                   loading="lazy"
                   decoding="async"

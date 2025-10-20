@@ -34,13 +34,13 @@
     <meta name="twitter:image" content="https://urbdxjsr.com/og-image.jpg" />
     <meta name="twitter:site" content="@UseHercules" />
 
-    <!-- Preconnect to Google Fonts -->
+    <!-- Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.hercules.app" crossorigin>
 
-    <!-- Preload the logo (LCP candidate - above the fold) -->
-    <link rel="preload" as="image" href="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" fetchpriority="high" type="image/png">
+    <!-- Only load Geist weights we actually use on the page (400,600,700). Remove Fira Code. -->
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
