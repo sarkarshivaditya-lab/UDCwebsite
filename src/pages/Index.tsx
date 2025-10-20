@@ -174,6 +174,8 @@ export default function Index() {
                     src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
                     alt="Urban Diagnostics" 
                     className="h-8 w-auto"
+                    loading="lazy"
+                    decoding="async"
                   />
                   Menu
                 </SheetTitle>
@@ -936,6 +938,8 @@ export default function Index() {
                   src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
                   alt="Urban Diagnostics" 
                   className="h-8 w-auto"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <h3 className="text-lg font-semibold">Urban Diagnostics</h3>
               </div>
