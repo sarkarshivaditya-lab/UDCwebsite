@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Suspense, lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,24 +10,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { 
-  Stethoscope, 
-  Clock, 
-  Shield, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Calendar,
-  Heart,
-  Activity,
-  Eye,
-  Microscope,
-  Scan,
-  MessageCircle,
-  Home,
-  Menu
-} from "lucide-react";
-import BookingDialog from "./Index/_components/BookingDialog.tsx";
+
+// Only keep icons used ABOVE THE FOLD (header, hero, navigation, about, contact, footer)
+import { Calendar, Home, Menu, MapPin, Phone, MessageCircle, Stethoscope, Shield } from "lucide-react";
+
+// Defer heavier components and icon-heavy sections
+const BookingDialog = lazy(() => import("./Index/_components/BookingDialog.tsx"));
+const ServicesSection = lazy(() => import("./Index/_components/ServicesSection.lazy.tsx"));
+const FeaturesSection = lazy(() => import("./Index/_components/FeaturesSection.lazy.tsx"));
 
 export default function Index() {
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
@@ -47,80 +37,7 @@ export default function Index() {
     }
   };
 
-  const services = [
-    {
-      icon: Heart,
-      title: "Computerized E.C.G.",
-      description: "Advanced electrocardiogram testing for heart health assessment",
-      tests: ["ECG", "Heart Monitoring", "Cardiac Assessment"]
-    },
-    {
-      icon: Eye,
-      title: "Digital X-ray (Dr. System)",
-      description: "High-quality digital radiography with advanced Dr. System technology",
-      tests: ["Chest X-ray", "Bone X-ray", "Joint X-ray", "Spine X-ray"]
-    },
-    {
-      icon: Activity,
-      title: "Ambulatory B.P.",
-      description: "24-hour blood pressure monitoring for accurate diagnosis",
-      tests: ["24-hour BP Monitor", "Hypertension Screening", "BP Analysis"]
-    },
-    {
-      icon: Scan,
-      title: "Pulmonary Function Test",
-      description: "Comprehensive lung function assessment and respiratory health evaluation",
-      tests: ["Spirometry", "Lung Capacity", "Breathing Tests", "Respiratory Analysis"]
-    },
-    {
-      icon: Microscope,
-      title: "Computerized Path Lab",
-      description: "Fully automatic pathology laboratory with precise diagnostic capabilities",
-      tests: ["Blood Tests", "Urine Analysis", "Complete Blood Count", "Biochemistry"]
-    },
-    {
-      icon: Activity,
-      title: "Thyroid Function Test",
-      description: "Comprehensive thyroid hormone testing and endocrine evaluation",
-      tests: ["TSH", "T3", "T4", "Thyroid Profile"]
-    },
-    {
-      icon: Microscope,
-      title: "Pap-smear",
-      description: "Cervical cancer screening and women's health diagnostic services",
-      tests: ["Cervical Screening", "Cancer Detection", "Women's Health"]
-    },
-    {
-      icon: Scan,
-      title: "Histopathology & Biopsy",
-      description: "Tissue examination and biopsy analysis for accurate diagnosis",
-      tests: ["Tissue Analysis", "Biopsy Examination", "Cancer Screening", "Pathology Reports"]
-    },
-    {
-      icon: Home,
-      title: "Home Blood Collection",
-      description: "Convenient blood sample collection service at your home for your comfort",
-      tests: ["Home Sample Collection", "Doorstep Service", "Patient Comfort", "Safe Collection"]
-    }
-  ];
 
-  const features = [
-    {
-      icon: Clock,
-      title: "Quick Results",
-      description: "Get your test results promptly with our efficient processing system"
-    },
-    {
-      icon: Shield,
-      title: "Accurate & Reliable",
-      description: "State-of-the-art equipment and certified technicians ensure precise results"
-    },
-    {
-      icon: Home,
-      title: "Home Collection",
-      description: "Convenient blood sample collection service at your doorstep for added comfort"
-    }
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -131,12 +48,16 @@ export default function Index() {
         <link rel="canonical" href="https://urbdxjsr.com/" />
       </Helmet>
 
-      {/* Booking Dialog */}
-      <BookingDialog
-        open={bookingDialogOpen}
-        onOpenChange={setBookingDialogOpen}
-        bookingType={bookingType}
-      />
+      {/* Booking Dialog - Lazy loaded */}
+      <Suspense fallback={null}>
+        {bookingDialogOpen && (
+          <BookingDialog
+            open={bookingDialogOpen}
+            onOpenChange={setBookingDialogOpen}
+            bookingType={bookingType}
+          />
+        )}
+      </Suspense>
 
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
@@ -271,62 +192,15 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-16 px-4 bg-muted/50">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <Card key={index} className="text-center">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Features - Lazy loaded */}
+      <Suspense fallback={null}>
+        <FeaturesSection />
+      </Suspense>
 
-      {/* Services */}
-      <section id="services" className="py-20 px-4">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-4">Our Services</Badge>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Comprehensive Diagnostic Solutions in Jamshedpur</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              From routine checkups to specialized testing, we offer a complete range of diagnostic services including home collection
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                    <service.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">{service.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {service.tests.map((test, testIndex) => (
-                      <Badge key={testIndex} variant="outline" className="text-xs">
-                        {test}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Services - Lazy loaded */}
+      <Suspense fallback={null}>
+        <ServicesSection />
+      </Suspense>
 
       {/* Pricing Section */}
       <section id="pricing" className="py-20 px-4">
