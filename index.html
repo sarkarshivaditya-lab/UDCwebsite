@@ -239,7 +239,9 @@
     }
     </script>
 
-    <link href="/src/index.css" rel="stylesheet" />
+    <!-- ========== NON-BLOCKING CSS (Vite transforms /src/index.css to hashed assets during build) ========== -->
+    <link rel="preload" as="style" href="/src/index.css" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
   </head>
   <body>
     <div id="root"></div>
