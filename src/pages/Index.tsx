@@ -11,7 +11,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// Only keep icons used ABOVE THE FOLD (header, hero, navigation)
 import {
   Calendar,
   Home,
@@ -22,6 +21,8 @@ import {
   Stethoscope,
   Shield,
 } from "lucide-react";
+
+import ResponsiveImage from "@/components/ResponsiveImage.tsx";
 
 // Defer heavier components
 const BookingDialog = lazy(() => import("./Index/_components/BookingDialog.tsx"));
@@ -70,17 +71,20 @@ export default function Index() {
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img 
-              src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
-              alt="Urban Diagnostics" 
-              width={200}
-              height={60}
-              decoding="async"
-              className="h-10 w-auto"
-            />
+            {/* Above-the-fold logo: eager + high priority, with intrinsic size to prevent CLS */}
+            <div style={{ width: 200 }}>
+              <ResponsiveImage
+                src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                alt="Urban Diagnostics"
+                width={200}
+                height={60}
+                className="h-10 w-auto"
+                priority
+              />
+            </div>
             <h1 className="text-xl font-bold">Urban Diagnostics</h1>
           </div>
-          
+
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
             <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
@@ -101,77 +105,30 @@ export default function Index() {
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2">
-                  <img 
-                    src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
-                    alt="Urban Diagnostics" 
-                    width={160}
-                    height={48}
-                    decoding="async"
-                    loading="lazy"
-                    className="h-8 w-auto"
-                  />
+                  <div style={{ width: 160 }}>
+                    <ResponsiveImage
+                      src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                      alt="Urban Diagnostics"
+                      width={160}
+                      height={48}
+                      className="h-8 w-auto"
+                    />
+                  </div>
                   Menu
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-4 mt-8">
-                <Button
-                  variant="ghost"
-                  className="justify-start text-lg h-12"
-                  onClick={() => handleNavClick("#services")}
-                >
-                  Services
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="justify-start text-lg h-12"
-                  onClick={() => handleNavClick("#pricing")}
-                >
-                  Pricing
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="justify-start text-lg h-12"
-                  onClick={() => handleNavClick("#about")}
-                >
-                  About
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="justify-start text-lg h-12"
-                  onClick={() => handleNavClick("#contact")}
-                >
-                  Contact
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="justify-start text-lg h-12"
-                  onClick={() => {
-                    window.location.href = "/doctors";
-                  }}
-                >
-                  Doctors
-                </Button>
+                <Button variant="ghost" className="justify-start text-lg h-12" onClick={() => handleNavClick("#services")}>Services</Button>
+                <Button variant="ghost" className="justify-start text-lg h-12" onClick={() => handleNavClick("#pricing")}>Pricing</Button>
+                <Button variant="ghost" className="justify-start text-lg h-12" onClick={() => handleNavClick("#about")}>About</Button>
+                <Button variant="ghost" className="justify-start text-lg h-12" onClick={() => handleNavClick("#contact")}>Contact</Button>
+                <Button variant="ghost" className="justify-start text-lg h-12" onClick={() => { window.location.href = "/doctors"; }}>Doctors</Button>
                 <div className="border-t pt-4 mt-2">
-                  <Button 
-                    className="w-full h-12 text-lg" 
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      handleBookingClick("lab_visit");
-                    }}
-                  >
-                    <Calendar className="w-5 h-5 mr-2" />
-                    Book Appointment
+                  <Button className="w-full h-12 text-lg" onClick={() => { setMobileMenuOpen(false); handleBookingClick("lab_visit"); }}>
+                    <Calendar className="w-5 h-5 mr-2" /> Book Appointment
                   </Button>
-                  <Button 
-                    variant="outline"
-                    className="w-full h-12 text-lg mt-3" 
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      handleBookingClick("home_collection");
-                    }}
-                  >
-                    <Home className="w-5 h-5 mr-2" />
-                    Home Collection
+                  <Button variant="outline" className="w-full h-12 text-lg mt-3" onClick={() => { setMobileMenuOpen(false); handleBookingClick("home_collection"); }}>
+                    <Home className="w-5 h-5 mr-2" /> Home Collection
                   </Button>
                 </div>
               </div>
@@ -180,7 +137,7 @@ export default function Index() {
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section (text-only for now) */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <Badge variant="secondary" className="mb-6">Trusted Healthcare Partner in Jamshedpur</Badge>
@@ -204,15 +161,25 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Features - Lazy loaded */}
-      <Suspense fallback={null}>
-        <FeaturesSection />
-      </Suspense>
+      {/* Features - wrap with reserved space to avoid layout shift when lazy component mounts */}
+      <section id="features" className="px-4"
+        style={{ contentVisibility: "auto", containIntrinsicSize: "1px 900px" }}>
+        <div className="container mx-auto">
+          <Suspense fallback={<div style={{ height: 900 }} />}>
+            <FeaturesSection />
+          </Suspense>
+        </div>
+      </section>
 
-      {/* Services - Lazy loaded */}
-      <Suspense fallback={null}>
-        <ServicesSection />
-      </Suspense>
+      {/* Services - reserved space as well */}
+      <section id="services" className="px-4"
+        style={{ contentVisibility: "auto", containIntrinsicSize: "1px 1200px" }}>
+        <div className="container mx-auto">
+          <Suspense fallback={<div style={{ height: 1200 }} />}>
+            <ServicesSection />
+          </Suspense>
+        </div>
+      </section>
 
       {/* Pricing Section */}
       <section id="pricing" className="py-20 px-4" style={{ contentVisibility: "auto", containIntrinsicSize: "1px 2000px" }}>
@@ -755,7 +722,7 @@ export default function Index() {
               Schedule your appointment or get in touch with our team at our Sakchi, Jamshedpur location for any inquiries
             </p>
           </div>
-          
+
           <div className="grid lg:grid-cols-3 gap-8">
             <Card>
               <CardHeader className="text-center">
@@ -771,7 +738,7 @@ export default function Index() {
                 </p>
               </CardContent>
             </Card>
-            
+
             <Card>
               <CardHeader className="text-center">
                 <Phone className="w-8 h-8 text-primary mx-auto mb-4" />
@@ -785,7 +752,7 @@ export default function Index() {
                 </p>
               </CardContent>
             </Card>
-            
+
             <Card>
               <CardHeader className="text-center">
                 <MessageCircle className="w-8 h-8 text-primary mx-auto mb-4" />
@@ -800,7 +767,7 @@ export default function Index() {
               </CardContent>
             </Card>
           </div>
-          
+
           <div className="mt-12 text-center">
             <Button size="lg" className="text-lg px-8 mr-4" onClick={() => handleBookingClick("lab_visit")}>
               <Calendar className="w-5 h-5 mr-2" />
@@ -820,22 +787,22 @@ export default function Index() {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <img 
-                  src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" 
-                  alt="Urban Diagnostics" 
-                  width={160}
-                  height={48}
-                  className="h-8 w-auto"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div style={{ width: 160 }}>
+                  <ResponsiveImage
+                    src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                    alt="Urban Diagnostics"
+                    width={160}
+                    height={48}
+                    className="h-8 w-auto"
+                  />
+                </div>
                 <h3 className="text-lg font-semibold">Urban Diagnostics</h3>
               </div>
               <p className="text-muted-foreground text-sm">
                 Your trusted partner in healthcare diagnostics, providing accurate and timely medical testing services in Jamshedpur, Jharkhand.
               </p>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">Services</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -845,7 +812,7 @@ export default function Index() {
                 <li>Home Blood Collection</li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">Contact</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -855,7 +822,7 @@ export default function Index() {
                 <li>📧 urbandiagnostic7@gmail.com</li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold mb-4">Hours & Location</h4>
               <p className="text-sm text-muted-foreground mb-3">
@@ -871,15 +838,12 @@ export default function Index() {
               </p>
             </div>
           </div>
-          
+
           <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} Urban Diagnostics. All rights reserved.</p>
             <p className="mt-2">
               Website made and managed by{" "}
-              <a 
-                href="mailto:sarkar.shivaditya@gmail.com" 
-                className="text-primary hover:underline font-medium"
-              >
+              <a href="mailto:sarkar.shivaditya@gmail.com" className="text-primary hover:underline font-medium">
                 Shivaditya Sarkar
               </a>
             </p>
