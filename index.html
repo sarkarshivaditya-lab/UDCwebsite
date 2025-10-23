@@ -6,43 +6,59 @@
 
     <!-- ========== GLOBAL SEO TAGS ========== -->
     <title>Urban Diagnostics | Advanced Medical Testing and Doctor Bookings</title>
-    <meta name="description" content="Urban Diagnostics offers fast, reliable medical testing, doctor consultations, and home sample collection — all in one platform."/>
-    <meta name="keywords" content="urban diagnostics, online lab tests, book doctor, health checkup, diagnostics center, medical testing, pathology, Jamshedpur diagnostics"/>
-    <meta name="author" content="Urban Diagnostics"/>
-    <meta name="robots" content="index, follow"/>
-    <link rel="canonical" href="https://urbdxjsr.com/"/>
+    <meta name="description" content="Urban Diagnostics offers fast, reliable medical testing, doctor consultations, and home sample collection — all in one platform.">
+    <meta name="keywords" content="urban diagnostics, online lab tests, book doctor, health checkup, diagnostics center, medical testing, pathology, Jamshedpur diagnostics">
+    <meta name="author" content="Urban Diagnostics">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://urbdxjsr.com/">
 
-    <!-- Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>"
-    />
+    <!-- ========== FAVICON ========== -->
+    <link rel="icon" type="image/svg+xml"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>"/>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website"/>
-    <meta property="og:title" content="Urban Diagnostics | Book Medical Tests and Doctors"/>
-    <meta property="og:description" content="Get diagnostic tests, home sample collection, and doctor appointments with Urban Diagnostics in Jamshedpur."/>
-    <meta property="og:url" content="https://urbdxjsr.com/"/>
-    <meta property="og:image" content="https://urbdxjsr.com/og-image.jpg"/>
-    <meta property="og:image:type" content="image/png" />
+    <!-- ========== SOCIAL PREVIEW TAGS ========== -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Urban Diagnostics | Book Medical Tests and Doctors">
+    <meta property="og:description" content="Get diagnostic tests, home sample collection, and doctor appointments with Urban Diagnostics in Jamshedpur.">
+    <meta property="og:url" content="https://urbdxjsr.com/">
+    <meta property="og:image" content="https://urbdxjsr.com/og-image.jpg">
+    <meta property="og:image:type" content="image/png">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Urban Diagnostics | Book Tests and Doctors Online" />
-    <meta name="twitter:description" content="Book lab tests and doctor appointments with Urban Diagnostics for fast, accurate results." />
-    <meta name="twitter:image" content="https://urbdxjsr.com/og-image.jpg" />
-    <meta name="twitter:site" content="@UseHercules" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Urban Diagnostics | Book Tests and Doctors Online">
+    <meta name="twitter:description" content="Book lab tests and doctor appointments with Urban Diagnostics for fast, accurate results.">
+    <meta name="twitter:image" content="https://urbdxjsr.com/og-image.jpg">
+    <meta name="twitter:site" content="@UseHercules">
 
-    <!-- Preconnects -->
+    <!-- ========== PRECONNECTS ========== -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.hercules.app" crossorigin>
 
-    <!-- Only load Geist weights we actually use on the page (400,600,700). Remove Fira Code. -->
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- ========== FONT OPTIMIZATION ========== -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap">
 
-    <!-- JSON-LD Structured Data -->
+    <!-- Optional: preload locally hosted font (if self-hosted later) -->
+    <!-- <link rel="preload" as="font" href="/fonts/Geist-SemiBold.woff2" type="font/woff2" crossorigin> -->
+
+    <!-- ========== THEME INITIALIZATION (prevents FOUC) ========== -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme === "system" || !theme) {
+            theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.classList.add(theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- ========== HERO IMAGE PRELOAD (improves LCP) ========== -->
+    <link rel="preload" as="image" href="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75" fetchpriority="high">
+
+    <!-- ========== STRUCTURED DATA (SEO JSON-LD) ========== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -226,21 +242,6 @@
     }
     </script>
 
-    <!-- Detect dark mode preference and set the class before next-themes loads. This avoids a flash of unstyled content (FOUC) when the page loads. -->
-    <script>
-      (function () {
-        try {
-          var theme = localStorage.getItem("theme");
-          if (theme === "system" || !theme) {
-            var prefersDark = window.matchMedia(
-              "(prefers-color-scheme: dark)",
-            ).matches;
-            theme = prefersDark ? "dark" : "light";
-          }
-          document.documentElement.classList.add(theme);
-        } catch (e) {}
-      })();
-    </script>
     <link href="/src/index.css" rel="stylesheet" />
   </head>
   <body>
