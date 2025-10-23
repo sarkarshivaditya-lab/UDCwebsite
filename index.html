@@ -35,12 +35,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.hercules.app" crossorigin>
 
-    <!-- ========== FONT OPTIMIZATION ========== -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap">
-
-    <!-- Optional: preload locally hosted font (if self-hosted later) -->
-    <!-- <link rel="preload" as="font" href="/fonts/Geist-SemiBold.woff2" type="font/woff2" crossorigin> -->
+    <!-- ========== ASYNC NON-BLOCKING GOOGLE FONT LOAD ========== -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap" onload="this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&display=swap"></noscript>
 
     <!-- ========== THEME INITIALIZATION (prevents FOUC) ========== -->
     <script>
