@@ -74,7 +74,7 @@ export default function Index() {
             {/* Above-the-fold logo: eager + high priority, with intrinsic size to prevent CLS */}
             <div style={{ width: 200 }}>
               <ResponsiveImage
-                src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                src="/img/logo.webp"
                 alt="Urban Diagnostics"
                 width={200}
                 height={60}
@@ -107,7 +107,7 @@ export default function Index() {
                 <SheetTitle className="flex items-center gap-2">
                   <div style={{ width: 160 }}>
                     <ResponsiveImage
-                      src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                      src="/img/logo.webp"
                       alt="Urban Diagnostics"
                       width={160}
                       height={48}
@@ -789,7 +789,7 @@ export default function Index() {
               <div className="flex items-center gap-3 mb-4">
                 <div style={{ width: 160 }}>
                   <ResponsiveImage
-                    src="https://cdn.hercules.app/file_X9LAcvf4OJKH7eKI61GTtq75"
+                    src="/img/logo.webp"
                     alt="Urban Diagnostics"
                     width={160}
                     height={48}
